@@ -1,0 +1,11 @@
+# Dependencies
+node_modules/
+
+# macOS
+.DS_Store
+
+# Runtime config (contains secrets — copy from config.example.js)
+config.js
+
+# Build artifacts
+functions.zip

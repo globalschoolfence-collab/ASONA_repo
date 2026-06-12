@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ASONA Admin Panel</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Firebase compat SDK -->
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-storage-compat.js"></script>
+  <script src="config.js"></script>
+
+  <style>
+    :root {
+      --saffron: #FF8C00;
+      --maroon:  #8B1A1A;
+      --gold:    #DAA520;
+      --cream:   #FFF8F0;
+      --border:  #E8D5B7;
+      --gray:    #f5f5f5;
+      --text:    #1A1A1A;
+      --muted:   #666;
+      --danger:  #c0392b;
+      --success: #27ae60;
+      --radius:  10px;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Inter', sans-serif; background: var(--cream); color: var(--text); min-height: 100vh; }
+
+    /* ── LOGIN ── */
+    #loginScreen {
+      display: flex; align-items: center; justify-content: center;
+      min-height: 100vh; padding: 24px;
+      background: linear-gradient(135deg, var(--maroon) 0%, #6B0F0F 100%);
+    }
+    .login-card {
+      background: white; border-radius: 18px; padding: 48px 40px;
+      width: 100%; max-width: 420px; text-align: center;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    }
+    .login-logo { width: 72px; height: 72px; object-fit: contain; margin-bottom: 16px; }
+    .login-card h1 { font-size: 22px; font-weight: 700; color: var(--maroon); margin-bottom: 4px; }
+    .login-card p { font-size: 13px; color: var(--muted); margin-bottom: 32px; }
+    .login-card input {
+      width: 100%; padding: 12px 16px; border: 1.5px solid var(--border);
+      border-radius: var(--radius); font-size: 14px; margin-bottom: 14px;
+      font-family: inherit; outline: none; transition: border-color 0.2s;
+    }
+    .login-card input:focus { border-color: var(--saffron); }
+    .login-card button {
+      width: 100%; padding: 13px; background: var(--maroon); color: white;
+      border: none; border-radius: var(--radius); font-size: 15px;
+      font-weight: 600; cursor: pointer; font-family: inherit;
+      transition: background 0.2s;
+    }
+    .login-card button:hover { background: #6B0F0F; }
+    #loginError { color: var(--danger); font-size: 13px; margin-top: 12px; min-height: 18px; }
+
+    /* ── DASHBOARD ── */
+    #dashboard { display: none; min-height: 100vh; }
+    .admin-header {
+      background: var(--maroon); color: white; padding: 0 24px;
+      display: flex; align-items: center; gap: 14px; height: 64px;
+      position: sticky; top: 0; z-index: 100;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.2);
+    }
+    .admin-header img { width: 38px; height: 38px; object-fit: contain; }
+    .admin-header h1 { font-size: 17px; font-weight: 700; flex: 1; }
+    .admin-header span { font-size: 12px; color: rgba(255,255,255,0.7); }
+    #logoutBtn {
+      background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.3);
+      color: white; padding: 7px 16px; border-radius: 8px; cursor: pointer;
+      font-size: 13px; font-family: inherit; transition: background 0.2s;
+    }
+    #logoutBtn:hover { background: rgba(255,255,255,0.25); }
+
+    /* ── TABS ── */
+    .tab-bar {
+      background: white; border-bottom: 2px solid var(--border);
+      display: flex; padding: 0 24px; gap: 4px;
+    }
+    .tab-btn {
+      padding: 14px 22px; background: none; border: none; border-bottom: 3px solid transparent;
+      font-size: 14px; font-weight: 600; color: var(--muted); cursor: pointer;
+      font-family: inherit; margin-bottom: -2px; transition: all 0.2s;
+    }
+    .tab-btn.active { color: var(--maroon); border-bottom-color: var(--maroon); }
+    .tab-btn:hover:not(.active) { color: var(--saffron); }
+
+    /* ── CONTENT ── */
+    .tab-content { display: none; padding: 28px 24px; max-width: 1100px; margin: 0 auto; }
+    .tab-content.active { display: block; }
+
+    /* ── CARD ── */
+    .card {
+      background: white; border-radius: 14px; padding: 28px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06); margin-bottom: 28px;
+    }
+    .card h2 { font-size: 17px; font-weight: 700; color: var(--maroon); margin-bottom: 20px; }
+
+    /* ── FORM ── */
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .form-group { display: flex; flex-direction: column; gap: 6px; }
+    .form-group.full { grid-column: 1 / -1; }
+    .form-group label { font-size: 12px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      padding: 10px 14px; border: 1.5px solid var(--border); border-radius: 8px;
+      font-size: 14px; font-family: inherit; outline: none; transition: border-color 0.2s;
+      background: white;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus { border-color: var(--saffron); }
+    .form-group textarea { resize: vertical; min-height: 80px; }
+    .btn-primary {
+      background: var(--maroon); color: white; border: none; border-radius: 8px;
+      padding: 11px 24px; font-size: 14px; font-weight: 600; cursor: pointer;
+      font-family: inherit; transition: background 0.2s; margin-top: 6px;
+    }
+    .btn-primary:hover { background: #6B0F0F; }
+    .btn-primary:disabled { background: #aaa; cursor: not-allowed; }
+    .btn-danger {
+      background: none; border: 1.5px solid #e0b0b0; color: var(--danger);
+      border-radius: 6px; padding: 5px 12px; font-size: 12px; font-weight: 600;
+      cursor: pointer; font-family: inherit; transition: all 0.2s;
+    }
+    .btn-danger:hover { background: var(--danger); color: white; border-color: var(--danger); }
+
+    /* ── STATUS / TOAST ── */
+    .toast {
+      position: fixed; bottom: 24px; right: 24px; padding: 14px 20px;
+      border-radius: 10px; font-size: 14px; font-weight: 500; color: white;
+      z-index: 9999; opacity: 0; transform: translateY(12px);
+      transition: all 0.3s; pointer-events: none; max-width: 320px;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+    .toast.success { background: var(--success); }
+    .toast.error   { background: var(--danger); }
+
+    /* ── EVENTS LIST ── */
+    .events-list { display: flex; flex-direction: column; gap: 12px; }
+    .event-row {
+      display: flex; align-items: center; gap: 14px; padding: 14px 18px;
+      border: 1.5px solid var(--border); border-radius: 10px; background: var(--gray);
+    }
+    .event-row-icon { font-size: 28px; width: 44px; text-align: center; }
+    .event-row-info { flex: 1; }
+    .event-row-info strong { font-size: 15px; display: block; margin-bottom: 3px; }
+    .event-row-info span { font-size: 12px; color: var(--muted); }
+    .event-row-date {
+      font-size: 13px; font-weight: 700; color: var(--maroon);
+      min-width: 60px; text-align: center;
+    }
+    .empty-state { text-align: center; padding: 40px 20px; color: var(--muted); font-size: 14px; }
+    .empty-state .empty-icon { font-size: 40px; margin-bottom: 12px; }
+
+    /* ── GALLERY UPLOAD ── */
+    .file-drop {
+      border: 2px dashed var(--border); border-radius: 10px; padding: 32px;
+      text-align: center; cursor: pointer; transition: all 0.2s; background: var(--gray);
+    }
+    .file-drop:hover, .file-drop.drag { border-color: var(--saffron); background: #fff8f0; }
+    .file-drop input[type="file"] { display: none; }
+    .file-drop-icon { font-size: 36px; margin-bottom: 10px; }
+    .file-drop p { font-size: 14px; color: var(--muted); }
+    .file-drop strong { color: var(--saffron); cursor: pointer; }
+    #selectedFiles { margin-top: 10px; font-size: 13px; color: var(--muted); }
+
+    /* ── UPLOAD PROGRESS ── */
+    .progress-bar-wrap {
+      background: #eee; border-radius: 999px; height: 8px;
+      margin: 10px 0; overflow: hidden; display: none;
+    }
+    .progress-bar { height: 100%; background: var(--saffron); transition: width 0.3s; width: 0; }
+    #uploadStatus { font-size: 13px; color: var(--muted); margin-top: 6px; }
+
+    /* ── PHOTOS GRID ── */
+    .photos-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 14px;
+    }
+    .photo-card {
+      border-radius: 10px; overflow: hidden; position: relative;
+      border: 1.5px solid var(--border); background: var(--gray);
+    }
+    .photo-card img { width: 100%; height: 130px; object-fit: cover; display: block; }
+    .photo-card-info { padding: 8px 10px; }
+    .photo-card-info span { font-size: 11px; color: var(--muted); display: block; }
+    .photo-card-info strong { font-size: 12px; }
+    .photo-card .btn-danger { width: 100%; margin-top: 6px; }
+
+    /* ── LOADING SPINNER ── */
+    .spinner {
+      display: inline-block; width: 20px; height: 20px;
+      border: 2px solid rgba(139,26,26,0.2); border-top-color: var(--maroon);
+      border-radius: 50%; animation: spin 0.7s linear infinite; vertical-align: middle; margin-right: 6px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .loading-row { display: flex; align-items: center; padding: 20px; color: var(--muted); font-size: 14px; }
+
+    @media (max-width: 600px) {
+      .form-grid { grid-template-columns: 1fr; }
+      .tab-content { padding: 20px 16px; }
+      .card { padding: 20px; }
+      .login-card { padding: 36px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════ LOGIN SCREEN ══════════════ -->
+<div id="loginScreen">
+  <div class="login-card">
+    <img src="Logo.png" class="login-logo" alt="ASONA">
+    <h1>Admin Panel</h1>
+    <p>Agarwal Samaj of North America</p>
+    <form id="loginForm">
+      <input type="email" id="adminEmail" placeholder="Admin email" autocomplete="email" required>
+      <input type="password" id="adminPassword" placeholder="Password" autocomplete="current-password" required>
+      <button type="submit" id="loginBtn">Login</button>
+      <p id="loginError"></p>
+    </form>
+  </div>
+</div>
+
+<!-- ══════════════ DASHBOARD ══════════════ -->
+<div id="dashboard">
+  <header class="admin-header">
+    <img src="Logo.png" alt="ASONA">
+    <h1>ASONA Admin</h1>
+    <span id="adminEmailDisplay"></span>
+    <button id="logoutBtn">Logout</button>
+  </header>
+
+  <div class="tab-bar">
+    <button class="tab-btn active" data-tab="events">📅 Events</button>
+    <button class="tab-btn" data-tab="gallery">🖼️ Gallery</button>
+  </div>
+
+  <!-- ── EVENTS TAB ── -->
+  <div id="eventsTab" class="tab-content active">
+    <div class="card">
+      <h2>Add New Event</h2>
+      <form id="eventForm">
+        <div class="form-grid">
+          <div class="form-group full">
+            <label>Event Title</label>
+            <input type="text" id="evTitle" placeholder="e.g. Diwali Celebration 2026" required>
+          </div>
+          <div class="form-group">
+            <label>Event Type</label>
+            <select id="evType">
+              <option value="diwali">🪔 Diwali</option>
+              <option value="gala">🌟 Annual Gala</option>
+              <option value="picnic">🌿 Summer Picnic</option>
+              <option value="holi">🎨 Holi</option>
+              <option value="parichay">💒 Parichay Sammelan</option>
+              <option value="agrasen">🏛️ Agrasen Jayanti</option>
+              <option value="community">🤝 Community Event</option>
+              <option value="other">📅 Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Date</label>
+            <input type="date" id="evDate" required>
+          </div>
+          <div class="form-group">
+            <label>Time</label>
+            <input type="text" id="evTime" placeholder="6:00 PM – 11:00 PM">
+          </div>
+          <div class="form-group">
+            <label>Location / Venue</label>
+            <input type="text" id="evLocation" placeholder="Marriott Hotel, Cleveland, OH">
+          </div>
+          <div class="form-group full">
+            <label>Description</label>
+            <textarea id="evDesc" placeholder="Brief description for the event card..."></textarea>
+          </div>
+        </div>
+        <button type="submit" class="btn-primary" id="eventSubmitBtn">Add Event</button>
+      </form>
+    </div>
+
+    <div class="card">
+      <h2>Upcoming Events</h2>
+      <div id="eventsList"><div class="loading-row"><span class="spinner"></span> Loading events…</div></div>
+    </div>
+  </div>
+
+  <!-- ── GALLERY TAB ── -->
+  <div id="galleryTab" class="tab-content">
+    <div class="card">
+      <h2>Upload Photos</h2>
+      <form id="photoForm">
+        <div class="form-grid">
+          <div class="form-group full">
+            <label>Photos</label>
+            <div class="file-drop" id="fileDrop">
+              <input type="file" id="photoFiles" multiple accept="image/*">
+              <div class="file-drop-icon">📷</div>
+              <p>Drag &amp; drop photos here, or <strong onclick="document.getElementById('photoFiles').click()">browse</strong></p>
+              <div id="selectedFiles"></div>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Event</label>
+            <select id="photoType">
+              <option value="diwali">🪔 Diwali</option>
+              <option value="gala">🌟 Annual Gala</option>
+              <option value="picnic">🌿 Summer Picnic</option>
+              <option value="community">🤝 Community</option>
+              <option value="holi">🎨 Holi</option>
+              <option value="parichay">💒 Parichay</option>
+              <option value="agrasen">🏛️ Agrasen Jayanti</option>
+              <option value="other">📅 Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Year</label>
+            <input type="number" id="photoYear" placeholder="2025" min="2000" max="2099">
+          </div>
+          <div class="form-group full">
+            <label>Caption (optional)</label>
+            <input type="text" id="photoCaption" placeholder="e.g. Festival of Lights">
+          </div>
+        </div>
+        <div class="progress-bar-wrap" id="progressWrap">
+          <div class="progress-bar" id="progressBar"></div>
+        </div>
+        <div id="uploadStatus"></div>
+        <button type="submit" class="btn-primary" id="uploadBtn">Upload Photos</button>
+      </form>
+    </div>
+
+    <div class="card">
+      <h2>Gallery Photos</h2>
+      <div id="photosList"><div class="loading-row"><span class="spinner"></span> Loading photos…</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- Toast notification -->
+<div class="toast" id="toast"></div>
+
+<script>
+  // ── CONFIG ──────────────────────────────────────────────
+  const EVENT_CONFIG = {
+    diwali:    { icon: '🪔', color: 'diwali',    category: 'Festival',    badge: '🪔 Diwali' },
+    gala:      { icon: '🌟', color: 'gala',      category: 'Gala',        badge: '🌟 Annual Gala' },
+    picnic:    { icon: '🌿', color: 'picnic',    category: 'Picnic',      badge: '🌿 Summer Picnic' },
+    holi:      { icon: '🎨', color: 'holi',      category: 'Festival',    badge: '🎨 Holi' },
+    parichay:  { icon: '💒', color: 'parichay',  category: 'Matrimonial', badge: '💒 Parichay' },
+    agrasen:   { icon: '🏛️', color: 'agrasen',   category: 'Cultural',    badge: '🏛️ Agrasen Jayanti' },
+    community: { icon: '🤝', color: 'community', category: 'Community',   badge: '🤝 Community' },
+    other:     { icon: '📅', color: 'community', category: 'Event',       badge: '📅 Event' },
+  };
+
+  const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+
+  function parseDateParts(dateStr) {
+    const d = new Date(dateStr + 'T00:00:00');
+    return { month: MONTHS[d.getMonth()], day: String(d.getDate()) };
+  }
+
+  // ── FIREBASE INIT ────────────────────────────────────────
+  const fbCfg = window.ASONA_CONFIG?.firebase;
+  if (!fbCfg || fbCfg.apiKey === 'YOUR_API_KEY') {
+    document.getElementById('loginScreen').innerHTML =
+      '<div style="color:white;text-align:center;padding:40px;max-width:480px;margin:auto">' +
+      '<h2 style="font-size:20px;margin-bottom:12px">Firebase not configured</h2>' +
+      '<p style="opacity:0.8">Open <strong>config.js</strong> and paste your Firebase project config into the <code>firebase</code> field, then reload this page.</p></div>';
+  } else {
+    firebase.initializeApp(fbCfg);
+  }
+
+  const auth    = typeof firebase !== 'undefined' ? firebase.auth()      : null;
+  const db      = typeof firebase !== 'undefined' ? firebase.firestore() : null;
+  const storage = typeof firebase !== 'undefined' ? firebase.storage()   : null;
+
+  // ── TOAST ────────────────────────────────────────────────
+  function showToast(msg, type = 'success') {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.className = `toast ${type} show`;
+    setTimeout(() => { t.className = 'toast'; }, 3500);
+  }
+
+  // ── AUTH ─────────────────────────────────────────────────
+  if (auth) {
+    auth.onAuthStateChanged(user => {
+      if (user) {
+        document.getElementById('loginScreen').style.display  = 'none';
+        document.getElementById('dashboard').style.display    = 'block';
+        document.getElementById('adminEmailDisplay').textContent = user.email;
+        loadEvents();
+        loadPhotos();
+      } else {
+        document.getElementById('loginScreen').style.display  = 'flex';
+        document.getElementById('dashboard').style.display    = 'none';
+      }
+    });
+
+    document.getElementById('loginForm').addEventListener('submit', async e => {
+      e.preventDefault();
+      const btn = document.getElementById('loginBtn');
+      const err = document.getElementById('loginError');
+      btn.disabled = true;
+      btn.textContent = 'Logging in…';
+      err.textContent = '';
+      try {
+        await auth.signInWithEmailAndPassword(
+          document.getElementById('adminEmail').value,
+          document.getElementById('adminPassword').value
+        );
+      } catch (ex) {
+        err.textContent = 'Invalid email or password.';
+        btn.disabled = false;
+        btn.textContent = 'Login';
+      }
+    });
+
+    document.getElementById('logoutBtn').addEventListener('click', () => auth.signOut());
+  }
+
+  // ── TABS ─────────────────────────────────────────────────
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(btn.dataset.tab + 'Tab').classList.add('active');
+    });
+  });
+
+  // ── EVENTS ───────────────────────────────────────────────
+  async function loadEvents() {
+    const list = document.getElementById('eventsList');
+    list.innerHTML = '<div class="loading-row"><span class="spinner"></span> Loading events…</div>';
+    try {
+      const snap = await db.collection('events').orderBy('date').get();
+      if (snap.empty) {
+        list.innerHTML = '<div class="empty-state"><div class="empty-icon">📅</div><p>No events yet. Add your first event above.</p></div>';
+        return;
+      }
+      list.innerHTML = '<div class="events-list"></div>';
+      const container = list.querySelector('.events-list');
+      snap.forEach(doc => renderEventRow(container, doc.id, doc.data()));
+    } catch {
+      list.innerHTML = '<div class="empty-state"><p>Could not load events. Check your Firebase setup.</p></div>';
+    }
+  }
+
+  function renderEventRow(container, id, data) {
+    const cfg   = EVENT_CONFIG[data.type] || EVENT_CONFIG.other;
+    const row   = document.createElement('div');
+    row.className = 'event-row';
+    row.innerHTML = `
+      <div class="event-row-icon">${cfg.icon}</div>
+      <div class="event-row-info">
+        <strong>${data.title}</strong>
+        <span>${data.location || ''} ${data.time ? '· ' + data.time : ''}</span>
+      </div>
+      <div class="event-row-date">${data.month} ${data.day}</div>
+      <button class="btn-danger" data-id="${id}" data-title="${data.title}">Delete</button>
+    `;
+    row.querySelector('.btn-danger').addEventListener('click', deleteEvent);
+    container.appendChild(row);
+  }
+
+  document.getElementById('eventForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const btn   = document.getElementById('eventSubmitBtn');
+    const type  = document.getElementById('evType').value;
+    const cfg   = EVENT_CONFIG[type] || EVENT_CONFIG.other;
+    const date  = document.getElementById('evDate').value;
+    const parts = parseDateParts(date);
+
+    btn.disabled = true;
+    btn.textContent = 'Saving…';
+    try {
+      await db.collection('events').add({
+        title:     document.getElementById('evTitle').value.trim(),
+        type,
+        icon:      cfg.icon,
+        colorClass: cfg.color,
+        category:  cfg.category,
+        badge:     cfg.badge,
+        date,
+        month:     parts.month,
+        day:       parts.day,
+        time:      document.getElementById('evTime').value.trim(),
+        location:  document.getElementById('evLocation').value.trim(),
+        description: document.getElementById('evDesc').value.trim(),
+        createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+      });
+      document.getElementById('eventForm').reset();
+      showToast('Event added successfully!');
+      loadEvents();
+    } catch {
+      showToast('Failed to add event. Try again.', 'error');
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'Add Event';
+    }
+  });
+
+  async function deleteEvent(e) {
+    const { id, title } = e.target.dataset;
+    if (!confirm(`Delete "${title}"?`)) return;
+    try {
+      await db.collection('events').doc(id).delete();
+      showToast('Event deleted.');
+      loadEvents();
+    } catch {
+      showToast('Could not delete event.', 'error');
+    }
+  }
+
+  // ── GALLERY ──────────────────────────────────────────────
+  const fileDrop  = document.getElementById('fileDrop');
+  const fileInput = document.getElementById('photoFiles');
+  let selectedFiles = [];
+
+  fileDrop.addEventListener('dragover', e => { e.preventDefault(); fileDrop.classList.add('drag'); });
+  fileDrop.addEventListener('dragleave', () => fileDrop.classList.remove('drag'));
+  fileDrop.addEventListener('drop', e => {
+    e.preventDefault();
+    fileDrop.classList.remove('drag');
+    selectedFiles = Array.from(e.dataTransfer.files).filter(f => f.type.startsWith('image/'));
+    updateFileLabel();
+  });
+  fileInput.addEventListener('change', () => {
+    selectedFiles = Array.from(fileInput.files);
+    updateFileLabel();
+  });
+
+  function updateFileLabel() {
+    document.getElementById('selectedFiles').textContent =
+      selectedFiles.length ? `${selectedFiles.length} photo(s) selected` : '';
+  }
+
+  // Resize to max 1920px wide and export as WebP at 82% quality
+  function compressImage(file) {
+    return new Promise(resolve => {
+      const MAX_WIDTH = 1920;
+      const QUALITY   = 0.82;
+      const img       = new Image();
+      const url       = URL.createObjectURL(file);
+      img.onload = () => {
+        URL.revokeObjectURL(url);
+        let { width, height } = img;
+        if (width > MAX_WIDTH) {
+          height = Math.round((height * MAX_WIDTH) / width);
+          width  = MAX_WIDTH;
+        }
+        const canvas = document.createElement('canvas');
+        canvas.width  = width;
+        canvas.height = height;
+        canvas.getContext('2d').drawImage(img, 0, 0, width, height);
+        canvas.toBlob(blob => resolve(blob || file), 'image/webp', QUALITY);
+      };
+      img.onerror = () => resolve(file); // fallback to original if anything fails
+      img.src = url;
+    });
+  }
+
+  document.getElementById('photoForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    if (!selectedFiles.length) { showToast('Please select at least one photo.', 'error'); return; }
+
+    const btn        = document.getElementById('uploadBtn');
+    const progressWrap = document.getElementById('progressWrap');
+    const progressBar  = document.getElementById('progressBar');
+    const statusEl     = document.getElementById('uploadStatus');
+
+    const type    = document.getElementById('photoType').value;
+    const cfg     = EVENT_CONFIG[type] || EVENT_CONFIG.other;
+    const year    = document.getElementById('photoYear').value || new Date().getFullYear();
+    const caption = document.getElementById('photoCaption').value.trim();
+
+    btn.disabled = true;
+    btn.textContent = 'Uploading…';
+    progressWrap.style.display = 'block';
+
+    let done = 0;
+    for (const file of selectedFiles) {
+      const path = `photos/${Date.now()}_${Math.random().toString(36).slice(2)}.webp`;
+      const ref  = storage.ref(path);
+
+      try {
+        statusEl.textContent = `Compressing ${file.name}…`;
+        const compressed = await compressImage(file);
+        statusEl.textContent = `Uploading ${done + 1} of ${selectedFiles.length}…`;
+        await ref.put(compressed, { contentType: 'image/webp' });
+        const url = await ref.getDownloadURL();
+        await db.collection('photos').add({
+          url, storagePath: path,
+          eventType:  type,
+          badge:      cfg.badge,
+          year:       String(year),
+          caption:    caption || cfg.badge.replace(/^\S+\s/, ''),
+          createdAt:  firebase.firestore.FieldValue.serverTimestamp(),
+        });
+        done++;
+        progressBar.style.width = `${(done / selectedFiles.length) * 100}%`;
+        statusEl.textContent = `Uploaded ${done} of ${selectedFiles.length}…`;
+      } catch {
+        statusEl.textContent = `Failed uploading ${file.name}`;
+      }
+    }
+
+    showToast(`${done} photo(s) uploaded!`);
+    document.getElementById('photoForm').reset();
+    selectedFiles = [];
+    document.getElementById('selectedFiles').textContent = '';
+    progressWrap.style.display = 'none';
+    progressBar.style.width = '0';
+    statusEl.textContent = '';
+    btn.disabled = false;
+    btn.textContent = 'Upload Photos';
+    loadPhotos();
+  });
+
+  async function loadPhotos() {
+    const list = document.getElementById('photosList');
+    list.innerHTML = '<div class="loading-row"><span class="spinner"></span> Loading photos…</div>';
+    try {
+      const snap = await db.collection('photos').orderBy('createdAt', 'desc').get();
+      if (snap.empty) {
+        list.innerHTML = '<div class="empty-state"><div class="empty-icon">🖼️</div><p>No photos uploaded yet.</p></div>';
+        return;
+      }
+      list.innerHTML = '<div class="photos-grid"></div>';
+      const grid = list.querySelector('.photos-grid');
+      snap.forEach(doc => renderPhotoCard(grid, doc.id, doc.data()));
+    } catch {
+      list.innerHTML = '<div class="empty-state"><p>Could not load photos. Check your Firebase setup.</p></div>';
+    }
+  }
+
+  function renderPhotoCard(grid, id, data) {
+    const card = document.createElement('div');
+    card.className = 'photo-card';
+    card.innerHTML = `
+      <img src="${data.url}" alt="${data.caption}" loading="lazy">
+      <div class="photo-card-info">
+        <strong>${data.badge || data.eventType}</strong>
+        <span>${data.caption || ''}</span>
+        <span>${data.year || ''}</span>
+        <button class="btn-danger" data-id="${id}" data-path="${data.storagePath}">Delete</button>
+      </div>
+    `;
+    card.querySelector('.btn-danger').addEventListener('click', deletePhoto);
+    grid.appendChild(card);
+  }
+
+  async function deletePhoto(e) {
+    const { id, path } = e.target.dataset;
+    if (!confirm('Delete this photo?')) return;
+    try {
+      await db.collection('photos').doc(id).delete();
+      if (path) {
+        try { await storage.ref(path).delete(); } catch {}
+      }
+      showToast('Photo deleted.');
+      loadPhotos();
+    } catch {
+      showToast('Could not delete photo.', 'error');
+    }
+  }
+</script>
+</body>
+</html>

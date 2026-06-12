@@ -1,0 +1,31 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Inject config
+        run: |
+          cat > config.js << 'EOF'
+          window.ASONA_CONFIG = {
+            sendMessageUrl: '${{ secrets.SEND_MESSAGE_URL }}'
+          };
+          EOF
+          sed -i '/config\.js/d' .gitignore
+
+      - name: Deploy
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./
+          exclude_assets: '.github'

@@ -1,0 +1,1904 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agarwal Samaj of North America</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400&family=Inter:wght@300;400;500;600;700&family=Merriweather:ital,wght@0,300;1,300&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        :root {
+            --saffron: #FF8C00;
+            --saffron-light: #FFA500;
+            --saffron-dark: #E07000;
+            --maroon: #8B1A1A;
+            --maroon-dark: #6B0F0F;
+            --gold: #DAA520;
+            --gold-light: #FFD700;
+            --cream: #FFF8F0;
+            --cream-dark: #F5E6D0;
+            --white: #FFFFFF;
+            --text-dark: #1A1A1A;
+            --text-gray: #555555;
+            --text-light: #888888;
+            --border: #E8D5B7;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Inter', sans-serif; color: var(--text-dark); background: var(--white); }
+
+        /* ── NAVIGATION ── */
+        nav {
+            position: fixed; top: 0; width: 100%; z-index: 1000;
+            background: rgba(255,255,255,0.97);
+            backdrop-filter: blur(12px);
+            border-bottom: 2.5px solid var(--saffron);
+            padding: 0 5%;
+            display: flex; align-items: center; justify-content: space-between;
+            height: 82px;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.07);
+            transition: box-shadow 0.3s;
+        }
+
+        .nav-logo {
+            display: flex; align-items: center; gap: 12px;
+            text-decoration: none;
+        }
+        .nav-logo-icon {
+            display: flex; flex-direction: column; align-items: center;
+            flex-shrink: 0; gap: 3px;
+        }
+        .nav-logo-icon img {
+            width: 70px; height: 70px;
+            border-radius: 12px; object-fit: contain;
+            border: 2px solid var(--saffron);
+            background: var(--cream);
+        }
+        .nav-logo-icon .logo-label {
+            font-size: 8px; font-weight: 800; letter-spacing: 2px;
+            color: var(--maroon); text-transform: uppercase;
+        }
+        .nav-logo-text .title {
+            font-family: 'Playfair Display', serif;
+            font-size: 15px; font-weight: 700; color: var(--maroon); line-height: 1.2;
+        }
+        .nav-logo-text .subtitle {
+            font-size: 10px; color: var(--saffron-dark);
+            letter-spacing: 1.5px; text-transform: uppercase; font-weight: 600;
+        }
+
+        .nav-links { display: flex; align-items: center; gap: 2px; list-style: none; }
+        .nav-links a {
+            text-decoration: none; color: var(--text-dark);
+            font-size: 13.5px; font-weight: 500;
+            padding: 8px 12px; border-radius: 6px;
+            transition: all 0.2s;
+        }
+        .nav-links a:hover { color: var(--saffron); background: var(--cream); }
+        .nav-links a.active { color: var(--saffron); }
+        /* ── NAV DROPDOWN ── */
+        .nav-dropdown { position: relative; }
+        .nav-dropdown > a { display: flex; align-items: center; gap: 4px; }
+        .nav-dropdown > a::after {
+            content: '▾'; font-size: 10px; color: var(--text-light);
+            transition: transform 0.2s;
+        }
+        .nav-dropdown:hover > a::after { transform: rotate(180deg); }
+        .dropdown-menu {
+            position: absolute; top: calc(100% + 8px); left: 50%;
+            transform: translateX(-50%);
+            background: white; border-radius: 12px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.12);
+            border: 1px solid var(--border);
+            min-width: 200px; padding: 8px 0;
+            opacity: 0; visibility: hidden;
+            transform: translateX(-50%) translateY(-6px);
+            transition: opacity 0.2s, transform 0.2s, visibility 0.2s;
+            z-index: 999;
+        }
+        .nav-dropdown:hover .dropdown-menu {
+            opacity: 1; visibility: visible;
+            transform: translateX(-50%) translateY(0);
+        }
+        .dropdown-menu a {
+            display: block; padding: 9px 18px;
+            font-size: 13px; color: var(--text-dark);
+            text-decoration: none; font-weight: 500;
+            border-radius: 0; transition: background 0.15s, color 0.15s;
+        }
+        .dropdown-menu a:hover { background: var(--cream); color: var(--saffron); }
+        .dropdown-menu .dropdown-label {
+            font-size: 10px; font-weight: 700; letter-spacing: 1.2px;
+            text-transform: uppercase; color: var(--text-light);
+            padding: 8px 18px 4px; pointer-events: none;
+        }
+        .dropdown-menu hr { border: none; border-top: 1px solid var(--border); margin: 6px 0; }
+
+        .nav-cta {
+            background: linear-gradient(135deg, var(--saffron), var(--saffron-dark)) !important;
+            color: white !important; padding: 9px 20px !important;
+            border-radius: 25px !important; font-weight: 600 !important;
+            box-shadow: 0 4px 12px rgba(255,140,0,0.3);
+        }
+        .nav-cta:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 16px rgba(255,140,0,0.4) !important;
+            background: var(--saffron-dark) !important;
+            color: white !important;
+        }
+
+        .hamburger {
+            display: none; flex-direction: column; gap: 5px;
+            cursor: pointer; padding: 5px;
+        }
+        .hamburger span {
+            display: block; width: 25px; height: 2.5px;
+            background: var(--maroon); border-radius: 2px; transition: all 0.3s;
+        }
+
+        /* ── HERO ── */
+        #home {
+            min-height: 100vh;
+            background: linear-gradient(145deg, #6B0F0F 0%, #9B2020 25%, #C0392B 50%, #D4600A 75%, #FF8C00 100%);
+            position: relative;
+            display: flex; align-items: center; justify-content: center;
+            overflow: hidden; padding-top: 82px;
+        }
+        /* Decorative rings */
+        #home::before {
+            content: ''; position: absolute;
+            width: 700px; height: 700px;
+            border: 1.5px solid rgba(255,255,255,0.07);
+            border-radius: 50%; top: 50%; left: 50%;
+            transform: translate(-50%,-50%);
+        }
+        #home::after {
+            content: ''; position: absolute;
+            width: 450px; height: 450px;
+            border: 1.5px solid rgba(255,215,0,0.08);
+            border-radius: 50%; top: 50%; left: 50%;
+            transform: translate(-50%,-50%);
+        }
+        /* Top-left decorative element */
+        .hero-decor-tl {
+            position: absolute; top: 120px; left: 60px;
+            width: 200px; height: 200px;
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+        .hero-decor-br {
+            position: absolute; bottom: 80px; right: 60px;
+            width: 150px; height: 150px;
+            border: 1px solid rgba(255,215,0,0.08);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .hero-content {
+            text-align: center; color: white;
+            z-index: 2; padding: 40px 20px; max-width: 880px;
+        }
+        .hero-badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.12);
+            border: 1px solid rgba(255,255,255,0.25);
+            color: rgba(255,255,255,0.9);
+            padding: 6px 22px; border-radius: 20px;
+            font-size: 11.5px; letter-spacing: 2px;
+            text-transform: uppercase; font-weight: 600;
+            margin-bottom: 28px; backdrop-filter: blur(4px);
+        }
+        .hero-om {
+            display: flex; flex-direction: column; align-items: center;
+            margin-bottom: 18px; animation: float 3.5s ease-in-out infinite;
+        }
+        .hero-om img {
+            width: 170px; height: 170px; border-radius: 20px;
+            object-fit: contain;
+            border: 4px solid var(--gold-light);
+            box-shadow: 0 0 40px rgba(218,165,32,0.5);
+            background: rgba(255,255,255,0.1);
+        }
+        .hero-om .hero-logo-label {
+            margin-top: 10px; font-size: 13px; font-weight: 800;
+            letter-spacing: 4px; color: var(--gold-light);
+            text-transform: uppercase;
+        }
+        @keyframes float {
+            0%,100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        .hero-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(34px, 5.5vw, 66px);
+            font-weight: 900; line-height: 1.08;
+            margin-bottom: 20px;
+            text-shadow: 0 3px 24px rgba(0,0,0,0.3);
+        }
+        .hero-title span { color: var(--gold-light); }
+        .hero-subtitle {
+            font-family: 'Merriweather', serif;
+            font-size: clamp(15px, 2vw, 20px);
+            font-style: italic; font-weight: 300;
+            opacity: 0.88; margin-bottom: 10px;
+        }
+        .hero-tagline {
+            font-size: 13px; opacity: 0.65;
+            margin-bottom: 44px; letter-spacing: 0.8px;
+        }
+        .hero-buttons { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+        .btn-primary {
+            background: white; color: var(--maroon);
+            padding: 14px 34px; border-radius: 30px;
+            text-decoration: none; font-weight: 700; font-size: 14.5px;
+            transition: all 0.3s; box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+            border: 2px solid white;
+        }
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+            background: var(--gold-light); border-color: var(--gold-light);
+        }
+        .btn-secondary {
+            background: transparent; color: white;
+            padding: 14px 34px; border-radius: 30px;
+            text-decoration: none; font-weight: 600; font-size: 14.5px;
+            border: 2px solid rgba(255,255,255,0.55); transition: all 0.3s;
+        }
+        .btn-secondary:hover {
+            background: rgba(255,255,255,0.15);
+            border-color: white; transform: translateY(-3px);
+        }
+        .hero-scroll {
+            position: absolute; bottom: 32px; left: 50%;
+            transform: translateX(-50%);
+            display: flex; flex-direction: column; align-items: center; gap: 8px;
+            color: rgba(255,255,255,0.5); font-size: 10px;
+            letter-spacing: 2px; text-transform: uppercase;
+            animation: scrollBounce 2s infinite;
+        }
+        .hero-scroll-line {
+            width: 1px; height: 40px;
+            background: linear-gradient(to bottom, rgba(255,255,255,0.5), transparent);
+        }
+        @keyframes scrollBounce {
+            0%,100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(8px); }
+        }
+
+        /* ── STATS BAR ── */
+        .stats-bar {
+            background: var(--maroon);
+            padding: 32px 5%;
+            display: grid; grid-template-columns: repeat(4,1fr); gap: 0;
+        }
+        .stat-item {
+            text-align: center; color: white;
+            border-right: 1px solid rgba(255,255,255,0.12);
+            padding: 4px 0;
+        }
+        .stat-item:last-child { border-right: none; }
+        .stat-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 40px; font-weight: 700;
+            color: var(--gold-light); line-height: 1;
+        }
+        .stat-label {
+            font-size: 11.5px; opacity: 0.7;
+            letter-spacing: 1.5px; text-transform: uppercase; margin-top: 7px;
+        }
+
+        /* ── SHARED SECTION STYLES ── */
+        section { padding: 90px 5%; }
+        .section-header { text-align: center; margin-bottom: 64px; }
+        .section-tag {
+            display: inline-block;
+            background: var(--cream); color: var(--saffron-dark);
+            padding: 5px 18px; border-radius: 20px;
+            font-size: 10.5px; font-weight: 700;
+            letter-spacing: 2px; text-transform: uppercase;
+            margin-bottom: 14px; border: 1px solid var(--border);
+        }
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(26px, 3.5vw, 42px);
+            font-weight: 700; color: var(--maroon);
+            margin-bottom: 16px; line-height: 1.2;
+        }
+        .section-divider {
+            width: 56px; height: 3px;
+            background: linear-gradient(to right, var(--saffron), var(--gold));
+            margin: 0 auto 20px; border-radius: 3px;
+        }
+        .section-desc {
+            font-size: 15.5px; color: var(--text-gray);
+            max-width: 580px; margin: 0 auto; line-height: 1.75;
+        }
+
+        /* ── ABOUT ── */
+        #about { background: var(--white); }
+        .about-grid {
+            display: grid; grid-template-columns: 1fr 1fr;
+            gap: 72px; align-items: center;
+        }
+        .about-visual { position: relative; }
+        .about-image-main {
+            width: 100%; aspect-ratio: 4/5;
+            background: linear-gradient(150deg, var(--saffron) 0%, var(--maroon) 55%, #3D0000 100%);
+            border-radius: 24px;
+            display: flex; align-items: center; justify-content: center;
+            position: relative; overflow: hidden;
+            box-shadow: 0 24px 70px rgba(139,26,26,0.3);
+        }
+        .about-image-main::before {
+            content: ''; position: absolute;
+            width: 280px; height: 280px;
+            border: 50px solid rgba(255,255,255,0.05);
+            border-radius: 50%; top: -70px; right: -70px;
+        }
+        .about-image-main::after {
+            content: ''; position: absolute;
+            width: 200px; height: 200px;
+            border: 35px solid rgba(255,215,0,0.07);
+            border-radius: 50%; bottom: -50px; left: -50px;
+        }
+        .about-maharaja-icon { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding-bottom: 24px; }
+        .about-maharaja-icon .icon-symbol { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; border-radius: 24px; }
+        .about-maharaja-icon .icon-caption {
+            position: relative; z-index: 3; text-align: center;
+            background: linear-gradient(to top, rgba(0,0,0,0.7), transparent);
+            width: 100%; padding: 30px 20px 20px;
+            border-radius: 0 0 24px 24px;
+        }
+        .about-maharaja-icon h3 {
+            font-family: 'Playfair Display', serif;
+            color: white; font-size: 22px; margin-bottom: 8px;
+        }
+        .about-maharaja-icon p {
+            color: rgba(255,255,255,0.75); font-size: 13px;
+            max-width: 220px; margin: 0 auto; line-height: 1.6;
+        }
+        .about-badge {
+            position: absolute; bottom: -22px; left: 28px;
+            background: white; border-radius: 14px;
+            padding: 14px 20px;
+            box-shadow: 0 10px 35px rgba(0,0,0,0.12);
+            display: flex; align-items: center; gap: 12px;
+        }
+        .about-badge .badge-icon {
+            width: 42px; height: 42px;
+            background: linear-gradient(135deg, var(--saffron), var(--gold));
+            border-radius: 10px;
+            display: flex; align-items: center; justify-content: center; font-size: 18px;
+        }
+        .about-badge .badge-text strong { display: block; font-size: 13.5px; color: var(--text-dark); }
+        .about-badge .badge-text span { font-size: 11px; color: var(--text-light); }
+
+        .about-content { padding-left: 8px; }
+        .about-content h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 34px; color: var(--maroon);
+            margin-bottom: 20px; line-height: 1.2;
+        }
+        .about-content p {
+            color: var(--text-gray); line-height: 1.82;
+            margin-bottom: 16px; font-size: 15.5px;
+        }
+        .about-features {
+            display: grid; grid-template-columns: 1fr 1fr;
+            gap: 14px; margin: 26px 0;
+        }
+        .about-feature { display: flex; align-items: flex-start; gap: 10px; }
+        .feature-icon {
+            width: 38px; height: 38px; background: var(--cream);
+            border-radius: 9px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 16px; flex-shrink: 0; border: 1px solid var(--border);
+        }
+        .about-feature strong { display: block; font-size: 13.5px; color: var(--text-dark); margin-bottom: 2px; }
+        .about-feature p { font-size: 12.5px; color: var(--text-gray); margin: 0; line-height: 1.5; }
+
+        .gotras-section {
+            background: var(--cream); border-radius: 18px;
+            padding: 40px; margin-top: 70px;
+            border: 1px solid var(--border);
+        }
+        .gotras-section h3 {
+            font-family: 'Playfair Display', serif;
+            color: var(--maroon); font-size: 20px;
+            margin-bottom: 20px; text-align: center;
+        }
+        .gotras-list { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+        .gotra-tag {
+            background: white; border: 1px solid var(--border);
+            color: var(--maroon);
+            padding: 6px 18px; border-radius: 20px;
+            font-size: 13px; font-weight: 600; letter-spacing: 0.3px;
+            transition: all 0.2s;
+        }
+        .gotra-tag:hover { background: var(--saffron); color: white; border-color: var(--saffron); }
+
+        /* ── EVENTS ── */
+        #events { background: var(--cream); }
+        .events-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 28px; }
+        .event-card {
+            background: white; border-radius: 18px; overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.055);
+            border: 1px solid var(--border);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .event-card:hover { transform: translateY(-7px); box-shadow: 0 14px 40px rgba(0,0,0,0.1); }
+
+        .event-image {
+            height: 185px; position: relative; overflow: hidden;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .event-image.diwali  { background: linear-gradient(135deg, #7B1212, #FF8C00); }
+        .event-image.agrasen { background: linear-gradient(135deg, #1A237E, #6A1B9A); }
+        .event-image.gala    { background: linear-gradient(135deg, #B8860B, #FF6B00); }
+        .event-image.picnic  { background: linear-gradient(135deg, #1B5E20, #43A047); }
+        .event-image.holi    { background: linear-gradient(135deg, #AD1457, #7B1FA2); }
+        .event-image.parichay{ background: linear-gradient(135deg, #004D40, #00897B); }
+
+        .event-image-icon { font-size: 54px; opacity: 0.85; }
+        .event-date-badge {
+            position: absolute; top: 14px; left: 14px;
+            background: white; border-radius: 10px;
+            padding: 7px 12px; text-align: center;
+            box-shadow: 0 3px 14px rgba(0,0,0,0.15);
+        }
+        .event-date-badge .month {
+            font-size: 9.5px; font-weight: 700;
+            color: var(--saffron); text-transform: uppercase; letter-spacing: 1px;
+        }
+        .event-date-badge .day {
+            font-size: 24px; font-weight: 900;
+            color: var(--maroon); line-height: 1;
+        }
+        .event-category {
+            position: absolute; top: 14px; right: 14px;
+            background: rgba(0,0,0,0.45); color: white;
+            padding: 4px 12px; border-radius: 12px;
+            font-size: 10px; font-weight: 700;
+            letter-spacing: 1px; text-transform: uppercase;
+        }
+
+        .event-body { padding: 22px; }
+        .event-body h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 18px; color: var(--text-dark); margin-bottom: 10px;
+        }
+        .event-meta { display: flex; flex-direction: column; gap: 5px; margin-bottom: 12px; }
+        .event-meta-item {
+            display: flex; align-items: center; gap: 7px;
+            font-size: 12.5px; color: var(--text-light);
+        }
+        .event-desc { font-size: 13.5px; color: var(--text-gray); line-height: 1.65; margin-bottom: 16px; }
+        .event-link {
+            display: inline-flex; align-items: center; gap: 6px;
+            color: var(--saffron-dark); font-size: 13px; font-weight: 700;
+            text-decoration: none; transition: gap 0.2s, color 0.2s;
+        }
+        .event-link:hover { gap: 10px; color: var(--maroon); }
+        .events-cta { text-align: center; margin-top: 52px; }
+        .btn-outline {
+            display: inline-block;
+            border: 2px solid var(--saffron); color: var(--saffron-dark);
+            padding: 12px 34px; border-radius: 30px;
+            text-decoration: none; font-weight: 600; font-size: 14px;
+            transition: all 0.3s;
+        }
+        .btn-outline:hover { background: var(--saffron); color: white; transform: translateY(-2px); }
+
+        /* ── MEMBERSHIP ── */
+        #membership { background: white; }
+        .membership-grid {
+            display: grid; grid-template-columns: repeat(3,1fr);
+            gap: 28px; max-width: 1020px; margin: 0 auto;
+        }
+        .membership-card {
+            border-radius: 22px; padding: 38px 28px;
+            border: 1.5px solid var(--border); position: relative;
+            transition: transform 0.3s, box-shadow 0.3s; background: white;
+        }
+        .membership-card:hover { transform: translateY(-7px); box-shadow: 0 18px 50px rgba(0,0,0,0.1); }
+        .membership-card.featured {
+            background: linear-gradient(150deg, var(--maroon), #4D0A0A);
+            border-color: var(--maroon);
+        }
+        .membership-card.featured h3,
+        .membership-card.featured .membership-price { color: white; }
+        .membership-card.featured .membership-period,
+        .membership-card.featured .membership-desc { color: rgba(255,255,255,0.7); }
+        .membership-card.featured .membership-feature { color: rgba(255,255,255,0.8); border-bottom-color: rgba(255,255,255,0.08); }
+
+        .popular-badge {
+            position: absolute; top: -13px; left: 50%; transform: translateX(-50%);
+            background: var(--gold); color: var(--maroon-dark);
+            padding: 4px 22px; border-radius: 20px;
+            font-size: 11px; font-weight: 800; letter-spacing: 1px;
+            text-transform: uppercase; white-space: nowrap;
+        }
+        .membership-icon { font-size: 42px; margin-bottom: 18px; }
+        .membership-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 23px; color: var(--maroon); margin-bottom: 8px;
+        }
+        .membership-desc { font-size: 13.5px; color: var(--text-gray); margin-bottom: 22px; line-height: 1.55; }
+        .membership-price {
+            font-family: 'Playfair Display', serif;
+            font-size: 44px; font-weight: 900; color: var(--maroon); line-height: 1;
+        }
+        .membership-period { font-size: 12.5px; color: var(--text-light); margin-bottom: 26px; }
+        .membership-features { list-style: none; margin-bottom: 30px; }
+        .membership-feature {
+            display: flex; align-items: flex-start; gap: 10px;
+            padding: 8px 0; font-size: 13.5px; color: var(--text-gray);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+        .membership-feature:last-child { border-bottom: none; }
+        .check-icon { color: #22c55e; font-size: 13px; flex-shrink: 0; margin-top: 2px; }
+        .membership-card.featured .check-icon { color: var(--gold-light); }
+
+        .btn-join {
+            width: 100%; padding: 13px; border-radius: 30px;
+            font-weight: 600; font-size: 14px; cursor: pointer;
+            border: none; transition: all 0.3s;
+            text-decoration: none; display: block; text-align: center;
+            font-family: 'Inter', sans-serif;
+        }
+        .btn-join-outline { background: transparent; border: 2px solid var(--saffron); color: var(--saffron-dark); }
+        .btn-join-outline:hover { background: var(--saffron); color: white; }
+        .btn-join-solid { background: var(--gold); color: var(--maroon-dark); }
+        .btn-join-solid:hover { background: var(--gold-light); transform: translateY(-2px); box-shadow: 0 6px 20px rgba(218,165,32,0.4); }
+
+        /* ── GALLERY ── */
+        #gallery { background: var(--cream); }
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-auto-rows: 260px;
+            gap: 14px;
+        }
+        .gallery-item {
+            border-radius: 14px; overflow: hidden;
+            position: relative; cursor: pointer;
+        }
+        .gallery-item:first-child { grid-column: 1 / 3; grid-row: 1 / 3; }
+
+        .gallery-item-inner {
+            width: 100%; height: 100%;
+            object-fit: cover; display: block;
+            transition: transform 0.4s;
+        }
+        .gallery-item:hover .gallery-item-inner { transform: scale(1.06); }
+        .gallery-item:hover .gallery-overlay { opacity: 1; }
+
+        .gallery-overlay {
+            position: absolute; inset: 0;
+            background: rgba(139,26,26,0.72);
+            display: flex; align-items: center; justify-content: center;
+            opacity: 0; transition: opacity 0.3s;
+            flex-direction: column; gap: 8px;
+        }
+        .gallery-overlay-icon { font-size: 28px; }
+        .gallery-overlay-text {
+            color: white; font-size: 13px; font-weight: 600;
+            text-align: center; padding: 0 14px;
+        }
+        /* Gallery tabs */
+        .gallery-tabs {
+            display: flex; flex-wrap: wrap; gap: 10px;
+            justify-content: center; margin-bottom: 36px;
+        }
+        .gallery-tab {
+            padding: 9px 20px; border-radius: 25px;
+            border: 1.5px solid var(--border);
+            background: white; color: var(--text-dark);
+            font-size: 13px; font-weight: 600; cursor: pointer;
+            transition: all 0.2s;
+        }
+        .gallery-tab:hover { border-color: var(--saffron); color: var(--saffron); }
+        .gallery-tab.active { background: var(--maroon); color: white; border-color: var(--maroon); }
+        .gallery-item.hidden { display: none; }
+
+        /* Gallery overlay updates */
+        .gallery-event-badge {
+            background: rgba(255,140,0,0.9); color: white;
+            font-size: 11px; font-weight: 700; padding: 4px 10px;
+            border-radius: 20px; margin-bottom: 8px;
+        }
+        .gallery-year-tag {
+            margin-top: 6px; font-size: 12px;
+            color: rgba(255,255,255,0.8); font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        .gallery-cta { text-align: center; margin-top: 44px; }
+
+        /* ── FOUNDERS ── */
+        #founders { background: var(--cream); }
+        .founders-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+            margin-bottom: 52px;
+        }
+        .founder-card {
+            background: white;
+            border-radius: 18px;
+            padding: 32px 22px 26px;
+            text-align: center;
+            border: 1.5px solid var(--border);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .founder-card:hover { transform: translateY(-7px); box-shadow: 0 16px 44px rgba(0,0,0,0.1); }
+        .founder-avatar {
+            width: 76px; height: 76px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 22px; font-weight: 700; color: white;
+            margin: 0 auto 16px; letter-spacing: 1px;
+        }
+        .founder-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 18px; font-weight: 700; margin-bottom: 5px;
+            color: var(--text-dark);
+        }
+        .founder-role { font-size: 12px; font-weight: 600; color: var(--saffron); margin-bottom: 4px; }
+        .founder-year {
+            font-size: 11px; color: var(--text-light);
+            letter-spacing: 1px; margin-bottom: 14px;
+        }
+        .founder-desc { font-size: 13px; color: var(--text-gray); line-height: 1.65; margin-bottom: 14px; }
+        .founder-location { font-size: 12px; color: var(--text-light); }
+        .founders-quote {
+            text-align: center;
+            background: linear-gradient(135deg, var(--maroon), #C0392B);
+            border-radius: 18px; padding: 48px 40px;
+            color: white;
+        }
+        .founders-quote-icon { font-size: 36px; margin-bottom: 18px; }
+        .founders-quote blockquote {
+            font-family: 'Playfair Display', serif;
+            font-size: 20px; font-style: italic; line-height: 1.7;
+            color: white; margin-bottom: 16px; max-width: 680px; margin-left: auto; margin-right: auto;
+        }
+        .founders-quote cite { font-size: 13px; color: rgba(255,255,255,0.7); letter-spacing: 0.5px; }
+
+        /* ── HERITAGE ── */
+        #heritage {
+            background: linear-gradient(135deg, #3D0000 0%, var(--maroon) 50%, #8B4000 100%);
+            padding: 80px 8%;
+        }
+        .heritage-inner {
+            display: grid; grid-template-columns: 1fr 1fr;
+            gap: 60px; align-items: center; max-width: 1200px; margin: 0 auto;
+        }
+        .heritage-text .section-tag { color: var(--gold-light); border-color: rgba(218,165,32,0.3); }
+        .heritage-text h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px; color: white; font-weight: 700;
+            margin: 14px 0 20px; line-height: 1.4;
+        }
+        .heritage-text p { color: rgba(255,255,255,0.8); line-height: 1.8; font-size: 15px; margin-bottom: 14px; }
+        .heritage-text strong { color: var(--gold-light); }
+        .heritage-quote {
+            background: rgba(255,255,255,0.07);
+            border: 1.5px solid rgba(218,165,32,0.3);
+            border-radius: 20px; padding: 40px 36px; text-align: center;
+        }
+        .heritage-quote-hindi {
+            font-size: 36px; font-weight: 800;
+            color: var(--gold-light); margin-bottom: 8px;
+            font-family: 'Playfair Display', serif;
+        }
+        .heritage-quote-english {
+            font-size: 14px; letter-spacing: 3px; text-transform: uppercase;
+            color: rgba(255,255,255,0.5); margin-bottom: 24px;
+        }
+        .heritage-quote-desc {
+            font-size: 14px; color: rgba(255,255,255,0.7);
+            line-height: 1.85; font-style: italic;
+        }
+        @media (max-width: 768px) {
+            .heritage-inner { grid-template-columns: 1fr; gap: 36px; }
+            .heritage-quote-hindi { font-size: 26px; }
+        }
+
+        /* ── CHAPTERS ── */
+        #chapters { background: var(--cream); }
+        .chapters-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+        .chapter-card {
+            background: white;
+            border-radius: 16px;
+            padding: 32px 26px;
+            border: 1.5px solid var(--border);
+            transition: transform 0.3s, box-shadow 0.3s;
+            text-align: center;
+        }
+        .chapter-card:hover { transform: translateY(-6px); box-shadow: 0 14px 40px rgba(0,0,0,0.09); }
+        .chapter-card.chapter-featured {
+            background: linear-gradient(135deg, var(--maroon), #C0392B);
+            border-color: transparent;
+            color: white;
+        }
+        .chapter-icon { font-size: 40px; margin-bottom: 14px; }
+        .chapter-card h3 { font-family: 'Playfair Display', serif; font-size: 22px; margin-bottom: 6px; }
+        .chapter-card.chapter-featured h3 { color: white; }
+        .chapter-label {
+            font-size: 11px; font-weight: 600; letter-spacing: 1px;
+            text-transform: uppercase; color: var(--saffron);
+            margin-bottom: 14px;
+        }
+        .chapter-card.chapter-featured .chapter-label { color: var(--gold-light); }
+        .chapter-desc { font-size: 13.5px; color: var(--text-gray); line-height: 1.65; margin-bottom: 16px; }
+        .chapter-card.chapter-featured .chapter-desc { color: rgba(255,255,255,0.8); }
+        .chapter-meta { font-size: 12.5px; color: var(--text-light); font-weight: 500; }
+        .chapter-card.chapter-featured .chapter-meta { color: rgba(255,255,255,0.7); }
+
+        /* ── BOARD ── */
+        #board { background: white; }
+        .board-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 24px; }
+        .board-card {
+            background: var(--cream); border-radius: 18px;
+            padding: 30px 20px; text-align: center;
+            border: 1px solid var(--border);
+            transition: transform 0.3s, box-shadow 0.3s, background 0.3s;
+        }
+        .board-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 14px 40px rgba(0,0,0,0.08);
+            background: white;
+        }
+        .board-avatar {
+            width: 78px; height: 78px; border-radius: 50%;
+            margin: 0 auto 16px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 26px; color: white;
+            font-family: 'Playfair Display', serif; font-weight: 700;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+        }
+        .board-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 16.5px; color: var(--text-dark); margin-bottom: 5px;
+        }
+        .board-role {
+            font-size: 11px; color: var(--saffron-dark);
+            font-weight: 700; text-transform: uppercase;
+            letter-spacing: 1px; margin-bottom: 8px;
+        }
+        .board-location { font-size: 12.5px; color: var(--text-light); }
+
+        /* ── CONTACT ── */
+        #contact { background: var(--cream); }
+        .contact-grid { display: grid; grid-template-columns: 1fr 1.25fr; gap: 64px; align-items: start; }
+        .contact-info h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 32px; color: var(--maroon); margin-bottom: 16px;
+        }
+        .contact-info > p { color: var(--text-gray); line-height: 1.75; margin-bottom: 34px; font-size: 15px; }
+        .contact-items { display: flex; flex-direction: column; gap: 22px; }
+        .contact-item { display: flex; align-items: flex-start; gap: 16px; }
+        .contact-item-icon {
+            width: 42px; height: 42px;
+            background: var(--cream);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 17px; flex-shrink: 0;
+            color: var(--saffron-dark);
+        }
+        .contact-item-text strong {
+            display: block; font-size: 11px; font-weight: 700;
+            color: var(--text-dark); margin-bottom: 3px;
+            text-transform: uppercase; letter-spacing: 0.8px;
+        }
+        .contact-item-text span { font-size: 14px; color: var(--text-gray); }
+        .contact-item-text a { color: var(--saffron-dark); text-decoration: none; }
+        .contact-item-text a:hover { color: var(--maroon); text-decoration: underline; }
+        .contact-socials { display: flex; gap: 12px; margin-top: 30px; }
+        .social-btn {
+            width: 46px; height: 46px; border-radius: 12px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 20px; text-decoration: none;
+            transition: transform 0.2s, box-shadow 0.2s;
+            border: 1.5px solid var(--border); background: white;
+        }
+        .social-btn:hover { transform: translateY(-4px); box-shadow: 0 6px 16px rgba(0,0,0,0.1); }
+
+        .contact-form {
+            background: white; border-radius: 22px;
+            padding: 42px; box-shadow: 0 10px 36px rgba(0,0,0,0.07);
+            border: 1px solid var(--border);
+        }
+        .contact-form h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px; color: var(--maroon); margin-bottom: 26px;
+        }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+        .form-group { margin-bottom: 18px; }
+        .form-group label {
+            display: block; font-size: 11.5px; font-weight: 700;
+            color: var(--text-dark); margin-bottom: 7px;
+            text-transform: uppercase; letter-spacing: 0.6px;
+        }
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%; padding: 12px 16px;
+            border: 1.5px solid var(--border); border-radius: 10px;
+            font-size: 14px; font-family: 'Inter', sans-serif;
+            color: var(--text-dark); background: white;
+            transition: border-color 0.2s, box-shadow 0.2s; outline: none;
+            appearance: none;
+        }
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: var(--saffron);
+            box-shadow: 0 0 0 3px rgba(255,140,0,0.12);
+        }
+        .form-group textarea { resize: vertical; min-height: 115px; }
+        .btn-submit {
+            width: 100%;
+            background: linear-gradient(135deg, var(--saffron), var(--saffron-dark));
+            color: white; padding: 14px; border: none;
+            border-radius: 30px; font-size: 15px; font-weight: 700;
+            cursor: pointer; transition: all 0.3s; font-family: 'Inter', sans-serif;
+        }
+        .btn-submit:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(255,140,0,0.35); }
+
+        /* ── FOOTER ── */
+        footer { background: #150303; color: white; padding: 64px 5% 30px; }
+        .footer-grid {
+            display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr;
+            gap: 44px; margin-bottom: 52px;
+        }
+        .footer-brand .footer-om { display: flex; flex-direction: column; align-items: flex-start; margin-bottom: 12px; gap: 6px; }
+        .footer-brand .footer-om img { width: 90px; height: 90px; border-radius: 14px; object-fit: contain; border: 2px solid var(--gold); background: rgba(255,255,255,0.07); }
+        .footer-brand .footer-om .footer-logo-label { font-size: 9px; font-weight: 800; letter-spacing: 2.5px; color: var(--gold-light); text-transform: uppercase; }
+        .footer-brand .footer-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 19px; font-weight: 700; color: var(--gold-light); margin-bottom: 14px;
+        }
+        .footer-brand p { font-size: 13px; color: rgba(255,255,255,0.55); line-height: 1.72; margin-bottom: 22px; }
+        .footer-social { display: flex; gap: 10px; }
+        .footer-social-link {
+            width: 38px; height: 38px;
+            background: rgba(255,255,255,0.07); border-radius: 9px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 15px; color: rgba(255,255,255,0.7); text-decoration: none;
+            border: 1px solid rgba(255,255,255,0.09);
+            transition: all 0.2s;
+        }
+        .footer-social-link:hover { background: var(--saffron); border-color: var(--saffron); color: white; transform: translateY(-2px); }
+        .footer-contact-item span:first-child { color: var(--saffron); font-size: 13px; margin-top: 2px; }
+        .footer-col h4 {
+            font-size: 11px; font-weight: 800;
+            letter-spacing: 1.8px; text-transform: uppercase;
+            color: var(--gold-light); margin-bottom: 20px;
+        }
+        .footer-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+        .footer-links a {
+            color: rgba(255,255,255,0.55); text-decoration: none;
+            font-size: 13.5px; transition: color 0.2s;
+        }
+        .footer-links a:hover { color: var(--saffron-light); }
+        .footer-contact-item {
+            display: flex; align-items: flex-start; gap: 10px; margin-bottom: 13px;
+        }
+        .footer-contact-item span:first-child { font-size: 14px; margin-top: 1px; }
+        .footer-contact-text { font-size: 13px; color: rgba(255,255,255,0.55); line-height: 1.55; }
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.07);
+            padding-top: 28px;
+            display: flex; justify-content: space-between;
+            align-items: center; flex-wrap: wrap; gap: 14px;
+        }
+        .footer-bottom p { font-size: 12px; color: rgba(255,255,255,0.35); }
+        .footer-bottom-links { display: flex; gap: 22px; }
+        .footer-bottom-links a {
+            font-size: 12px; color: rgba(255,255,255,0.35);
+            text-decoration: none; transition: color 0.2s;
+        }
+        .footer-bottom-links a:hover { color: var(--saffron-light); }
+
+        /* ── MOBILE NAV ── */
+        .mobile-menu {
+            display: none; position: fixed;
+            top: 82px; left: 0; width: 100%;
+            background: white; border-top: 2px solid var(--saffron);
+            padding: 16px 5%; box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            z-index: 999;
+        }
+        .mobile-menu.open { display: block; }
+        .mobile-menu ul { list-style: none; display: flex; flex-direction: column; gap: 3px; }
+        .mobile-menu a {
+            display: block; padding: 12px 16px;
+            color: var(--text-dark); text-decoration: none;
+            font-weight: 500; border-radius: 8px; transition: all 0.2s;
+        }
+        .mobile-menu a:hover { background: var(--cream); color: var(--saffron); }
+        .mobile-menu .nav-cta {
+            background: linear-gradient(135deg, var(--saffron), var(--saffron-dark)) !important;
+            color: white !important; text-align: center; margin-top: 8px;
+            border-radius: 25px !important;
+        }
+
+        /* ── SCROLL ANIMATIONS ── */
+        .fade-up { opacity: 0; transform: translateY(28px); transition: opacity 0.65s ease, transform 0.65s ease; }
+        .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width: 1100px) {
+            .board-grid { grid-template-columns: repeat(2,1fr); }
+            .founders-grid { grid-template-columns: repeat(2,1fr); }
+            .chapters-grid { grid-template-columns: repeat(2,1fr); }
+        }
+        @media (max-width: 960px) {
+            .events-grid { grid-template-columns: 1fr 1fr; }
+            .footer-grid { grid-template-columns: 1fr 1fr; gap: 30px; }
+            .gallery-grid { grid-template-columns: repeat(3,1fr); }
+            .gallery-item:first-child { grid-column: 1/3; grid-row: 1/3; }
+        }
+        @media (max-width: 768px) {
+            nav { padding: 0 4%; }
+            .nav-links { display: none; }
+            .hamburger { display: flex; }
+            section { padding: 60px 4%; }
+            .stats-bar { grid-template-columns: repeat(2,1fr); }
+            .stat-item { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 18px; }
+            .stat-item:nth-child(2n) { border-bottom-color: transparent; }
+            .about-grid { grid-template-columns: 1fr; gap: 50px; }
+            .about-image-main { aspect-ratio: 3/2; }
+            .about-features { grid-template-columns: 1fr; }
+            .events-grid { grid-template-columns: 1fr; }
+            .membership-grid { grid-template-columns: 1fr; max-width: 400px; margin: 0 auto; }
+            .founders-grid { grid-template-columns: 1fr; }
+            .founders-quote blockquote { font-size: 16px; }
+            .chapters-grid { grid-template-columns: 1fr; }
+            .gallery-grid { grid-template-columns: 1fr 1fr; grid-auto-rows: 200px; }
+            .gallery-item:first-child { grid-column: 1/3; grid-row: 1/3; }
+            .board-grid { grid-template-columns: 1fr 1fr; }
+            .contact-grid { grid-template-columns: 1fr; gap: 44px; }
+            .footer-grid { grid-template-columns: 1fr; }
+            .footer-bottom { flex-direction: column; text-align: center; }
+            .form-row { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 480px) {
+            .board-grid { grid-template-columns: 1fr; max-width: 280px; margin: 0 auto; }
+            .hero-title { font-size: 30px; }
+            .contact-form { padding: 28px 22px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav id="navbar">
+    <a href="#home" class="nav-logo">
+        <div class="nav-logo-icon">
+            <img src="Logo.png" alt="ASONA Logo">
+        </div>
+        <div class="nav-logo-text">
+            <span class="title">Agarwal Samaj</span>
+            <span class="subtitle">of North America</span>
+        </div>
+    </a>
+    <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#heritage">Heritage</a></li>
+        <li><a href="#events">Events</a></li>
+        <li><a href="#membership">Membership</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li class="nav-dropdown">
+            <a href="#board">Board</a>
+            <div class="dropdown-menu">
+                <div class="dropdown-label">Co-Founders</div>
+                <a href="#board">👑 Mukesh Agarwal — Chairman</a>
+                <a href="#board">🌸 Anju Agarwal — President</a>
+                <a href="#board">✨ Shivangi Agarwal — Secretary</a>
+                <a href="#board">💼 Gaurav Agarwal — Treasurer</a>
+                <hr>
+                <div class="dropdown-label">Board Members</div>
+                <a href="#board">📋 Rakesh Mittal — Treasurer</a>
+            </div>
+        </li>
+        <li class="nav-dropdown">
+            <a href="#chapters">Chapters</a>
+            <div class="dropdown-menu">
+                <div class="dropdown-label">North America</div>
+                <a href="#chapters">🏙️ Cleveland</a>
+                <a href="#chapters">🌆 Columbus</a>
+                <a href="#chapters">🏘️ Cincinnati</a>
+                <a href="#chapters">🌇 Dayton</a>
+                <a href="#chapters">🌴 Alabama</a>
+            </div>
+        </li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="#membership" class="nav-cta">Join Us</a></li>
+    </ul>
+    <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+        <span></span><span></span><span></span>
+    </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+    <ul>
+        <li><a href="#home"       onclick="closeMenu()">Home</a></li>
+        <li><a href="#about"      onclick="closeMenu()">About</a></li>
+        <li><a href="#heritage"   onclick="closeMenu()">Heritage</a></li>
+        <li><a href="#events"     onclick="closeMenu()">Events</a></li>
+        <li><a href="#membership" onclick="closeMenu()">Membership</a></li>
+        <li><a href="#gallery"    onclick="closeMenu()">Gallery</a></li>
+        <li><a href="#board"      onclick="closeMenu()">Board</a></li>
+        <li><a href="#chapters"   onclick="closeMenu()">Chapters</a></li>
+        <li><a href="#contact"    onclick="closeMenu()">Contact</a></li>
+        <li><a href="#membership" class="nav-cta" onclick="closeMenu()">Join Us</a></li>
+    </ul>
+</div>
+
+<!-- HERO -->
+<section id="home">
+    <div class="hero-decor-tl"></div>
+    <div class="hero-decor-br"></div>
+    <div class="hero-content">
+        <div class="hero-badge">North America &nbsp;·&nbsp; 501(c)(3) Non-Profit</div>
+        <div class="hero-om">
+            <img src="Logo.png" alt="ASONA Logo">
+        </div>
+        <h1 class="hero-title">Agarwal Samaj<br><span>of North America</span></h1>
+        <p class="hero-subtitle">"Uniting Our Heritage, Enriching Our Future"</p>
+        <p class="hero-tagline">Rooted in the legacy of Maharaja Agrasen Ji &nbsp;·&nbsp; Serving communities across North America</p>
+        <div class="hero-buttons">
+            <a href="#membership" class="btn-primary">Join Our Community</a>
+            <a href="#events"     class="btn-secondary">Upcoming Events</a>
+        </div>
+    </div>
+    <div class="hero-scroll">
+        <div class="hero-scroll-line"></div>
+        scroll
+    </div>
+</section>
+
+
+<!-- ABOUT -->
+<section id="about">
+    <div class="about-grid">
+        <!-- Visual side -->
+        <div class="about-visual fade-up">
+            <div class="about-image-main">
+                <div class="about-maharaja-icon">
+                    <img class="icon-symbol" src="images/AgrasenMaharajJi.png" alt="Maharaja Agrasen Ji">
+                    <div class="icon-caption">
+                    <h3>Maharaja Agrasen Ji</h3>
+                    <p>Legendary king who founded the spirit of equality, charity, and brotherhood</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Text side -->
+        <div class="about-content fade-up">
+            <div class="section-tag">About Us</div>
+            <h2>A Legacy of Unity, Service & Brotherhood</h2>
+            <p>Agarwal Samaj of North America (ASONA) is a non-profit community organization dedicated to fostering unity, preserving our rich cultural heritage, and serving the Agarwal community across North America.</p>
+            <p>Inspired by the timeless values of Maharaja Agrasen Ji — equality, community welfare, and brotherhood — we provide a platform where members connect, celebrate, and uplift one another across generations.</p>
+
+            <div class="about-features">
+                <div class="about-feature">
+                    <div class="feature-icon">🎭</div>
+                    <div>
+                        <strong>Cultural Preservation</strong>
+                        <p>Celebrating festivals, traditions, and heritage events year-round</p>
+                    </div>
+                </div>
+                <div class="about-feature">
+                    <div class="feature-icon">📚</div>
+                    <div>
+                        <strong>Education Support</strong>
+                        <p>Scholarships and academic guidance for our youth</p>
+                    </div>
+                </div>
+                <div class="about-feature">
+                    <div class="feature-icon">🤝</div>
+                    <div>
+                        <strong>Community Service</strong>
+                        <p>Charitable drives, medical camps, and social welfare</p>
+                    </div>
+                </div>
+                <div class="about-feature">
+                    <div class="feature-icon">💒</div>
+                    <div>
+                        <strong>Matrimonial Events</strong>
+                        <p>Parichay Sammelan connecting families within the community</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Gotras -->
+    <div class="gotras-section fade-up">
+        <h3>Our Gotras &amp; Community Surnames</h3>
+        <div class="gotras-list">
+            <span class="gotra-tag">Agarwal</span>
+            <span class="gotra-tag">Garg</span>
+            <span class="gotra-tag">Goyal</span>
+            <span class="gotra-tag">Mittal</span>
+            <span class="gotra-tag">Jindal</span>
+            <span class="gotra-tag">Singhal</span>
+            <span class="gotra-tag">Bansal</span>
+            <span class="gotra-tag">Mangal</span>
+            <span class="gotra-tag">Kuchhal</span>
+            <span class="gotra-tag">Bindal</span>
+            <span class="gotra-tag">Dharan</span>
+            <span class="gotra-tag">Nangal</span>
+            <span class="gotra-tag">Tayal</span>
+            <span class="gotra-tag">Tingal</span>
+            <span class="gotra-tag">Tulsyan</span>
+            <span class="gotra-tag">Kansal</span>
+            <span class="gotra-tag">Goel</span>
+            <span class="gotra-tag">Madhukul</span>
+        </div>
+    </div>
+</section>
+
+<!-- HERITAGE -->
+<section id="heritage">
+    <div class="heritage-inner">
+        <div class="heritage-text fade-up">
+            <div class="section-tag">Our Heritage</div>
+            <h2>Rooted in the Legacy of Maharaja Agrasen Ji</h2>
+            <p>Agarwal Samaj traces its roots to <strong>Maharaja Agrasen</strong>, the legendary king of Agroha, whose vision of equality, prosperity, and social welfare laid the foundation of a community that continues to thrive today.</p>
+            <p>Known for his progressive ideals, Maharaja Agrasen promoted a society built on cooperation and mutual support. According to tradition, every family in Agroha contributed one brick and one coin to help newcomers establish themselves — an enduring symbol of unity, compassion, and shared prosperity.</p>
+        </div>
+        <div class="heritage-quote fade-up">
+            <div class="heritage-quote-hindi">"एक ईंट, एक रुपया"</div>
+            <div class="heritage-quote-english">One Brick, One Coin</div>
+            <p class="heritage-quote-desc">महाराजा अग्रसेन जी द्वारा प्रतिपादित सामाजिक समरसता एवं सहयोग का सिद्धांत, जिसके अनुसार समाज का प्रत्येक सदस्य नवागंतुक परिवार की सहायता हेतु एक ईंट और एक रुपया प्रदान करता था।</p>
+        </div>
+    </div>
+</section>
+
+<!-- EVENTS -->
+<section id="events">
+    <div class="section-header">
+        <div class="section-tag">Community Calendar</div>
+        <h2 class="section-title">Upcoming Events</h2>
+        <div class="section-divider"></div>
+        <p class="section-desc">Join us for celebrations that bring our community together — from vibrant festivals to educational gatherings.</p>
+    </div>
+
+    <div id="eventsGrid" class="events-grid" style="grid-template-columns:1fr;max-width:480px;margin:0 auto;">
+        <!-- Diwali (static fallback — replaced by Firebase when configured) -->
+        <div class="event-card fade-up" data-static="true">
+            <div class="event-image diwali">
+                <div class="event-image-icon">🪔</div>
+                <div class="event-date-badge">
+                    <div class="month">Oct</div>
+                    <div class="day">18</div>
+                </div>
+                <div class="event-category">Festival</div>
+            </div>
+            <div class="event-body">
+                <h3>Diwali Celebration 2026</h3>
+                <div class="event-meta">
+                    <div class="event-meta-item"><span>📍</span><span>Marriott Hotel, 127 Public Square, Cleveland, OH</span></div>
+                    <div class="event-meta-item"><span>🕕</span><span>6:00 PM – 11:00 PM</span></div>
+                </div>
+                <p class="event-desc">Celebrate the Festival of Lights with cultural performances, a grand dinner, and festivities for the whole family.</p>
+                <a href="#contact" class="event-link">Register Now →</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="events-cta">
+        <a href="#contact" class="btn-outline">View Full Community Calendar</a>
+    </div>
+</section>
+
+<!-- MEMBERSHIP -->
+<section id="membership">
+    <div class="section-header">
+        <div class="section-tag">Join The Family</div>
+        <h2 class="section-title">Become a Member</h2>
+        <div class="section-divider"></div>
+        <p class="section-desc">Be part of a thriving community that celebrates heritage, builds connections, and uplifts every member.</p>
+    </div>
+
+    <div class="membership-grid">
+        <!-- Annual -->
+        <div class="membership-card fade-up">
+            <div class="membership-icon">🌱</div>
+            <h3>Annual</h3>
+            <p class="membership-desc">Perfect for individuals and families new to our community.</p>
+            <div class="membership-price">$51</div>
+            <div class="membership-period">per year &nbsp;·&nbsp; per family</div>
+            <ul class="membership-features">
+                <li class="membership-feature"><span class="check-icon">✓</span> Community newsletter &amp; updates</li>
+                <li class="membership-feature"><span class="check-icon">✓</span> Event invitations &amp; discounts</li>
+                <li class="membership-feature"><span class="check-icon">✓</span> Online member directory access</li>
+                <li class="membership-feature"><span class="check-icon">✓</span> Voting rights at AGM</li>
+                <li class="membership-feature"><span class="check-icon">✓</span> Cultural program access</li>
+            </ul>
+            <a href="#contact" class="btn-join btn-join-outline">Join Annual</a>
+        </div>
+
+        <!-- Lifetime (featured) -->
+        <div class="membership-card featured fade-up">
+            <div class="popular-badge">⭐ Most Popular</div>
+            <div class="membership-icon">🌳</div>
+            <h3>Family Lifetime</h3>
+            <p class="membership-desc">The best value — lifelong membership for your entire family.</p>
+            <div class="membership-price">$501</div>
+            <div class="membership-period">one-time &nbsp;·&nbsp; full family</div>
+            <ul class="membership-features">
+                <li class="membership-feature"><span class="check-icon">✓</span> All Annual membership benefits</li>
+                <li class="membership-feature"><span class="check-icon">✓</span> Priority event registration</li>
+                <li class="membership-feature"><span class="check-icon">✓</span> Parichay Sammelan access</li>
+                <li class="membership-feature"><span class="check-icon">✓</span> Youth scholarship eligibility</li>
+                <li class="membership-feature"><span class="check-icon">✓</span> Business directory listing</li>
+                <li class="membership-feature"><span class="check-icon">✓</span> Recognition at annual events</li>
+            </ul>
+            <a href="#contact" class="btn-join btn-join-solid">Become Life Member</a>
+        </div>
+
+        <!-- Patron -->
+        <div class="membership-card fade-up">
+            <div class="membership-icon">🏆</div>
+            <h3>Patron / Sponsor</h3>
+            <p class="membership-desc">For businesses and leaders wanting to give back and gain visibility.</p>
+            <div class="membership-price">$1,001</div>
+            <div class="membership-period">per year &nbsp;·&nbsp; organization</div>
+            <ul class="membership-features">
+                <li class="membership-feature"><span class="check-icon">✓</span> All Lifetime benefits</li>
+                <li class="membership-feature"><span class="check-icon">✓</span> Business logo at events</li>
+                <li class="membership-feature"><span class="check-icon">✓</span> Website &amp; newsletter sponsorship</li>
+                <li class="membership-feature"><span class="check-icon">✓</span> VIP seating at galas</li>
+                <li class="membership-feature"><span class="check-icon">✓</span> Advisory board invitation</li>
+            </ul>
+            <a href="#contact" class="btn-join btn-join-outline">Become Patron</a>
+        </div>
+    </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+    <div class="section-header">
+        <div class="section-tag">Memories</div>
+        <h2 class="section-title">Photo Gallery</h2>
+        <div class="section-divider"></div>
+        <p class="section-desc">Glimpses of our vibrant community gatherings, festivals, and events across North America.</p>
+    </div>
+
+    <!-- Event Filter Tabs -->
+    <div class="gallery-tabs">
+        <button class="gallery-tab active" data-filter="all">All Events</button>
+        <button class="gallery-tab" data-filter="diwali">🪔 Diwali</button>
+        <button class="gallery-tab" data-filter="gala">🌟 Annual Gala</button>
+        <button class="gallery-tab" data-filter="picnic">🌿 Summer Picnic</button>
+        <button class="gallery-tab" data-filter="community">🤝 Community</button>
+    </div>
+
+    <!-- Firebase-uploaded photos appear here automatically -->
+    <div id="firebaseGalleryGrid" class="gallery-grid" style="margin-bottom:14px;display:none;"></div>
+
+    <div class="gallery-grid">
+        <div class="gallery-item fade-up" data-event="diwali" data-year="2025">
+            <img class="gallery-item-inner" src="images/IMG_7860.JPG" alt="Diwali 2025">
+            <div class="gallery-overlay">
+                <div class="gallery-event-badge">🪔 Diwali</div>
+                <div class="gallery-overlay-text">Diwali Celebration</div>
+                <div class="gallery-year-tag">2025</div>
+            </div>
+        </div>
+        <div class="gallery-item fade-up" data-event="diwali" data-year="2025">
+            <img class="gallery-item-inner" src="images/IMG_8215.JPG" alt="Diwali 2025">
+            <div class="gallery-overlay">
+                <div class="gallery-event-badge">🪔 Diwali</div>
+                <div class="gallery-overlay-text">Festival of Lights</div>
+                <div class="gallery-year-tag">2025</div>
+            </div>
+        </div>
+        <div class="gallery-item fade-up" data-event="gala" data-year="2022">
+            <img class="gallery-item-inner" src="images/20220410_123204_Original.jpg" alt="Annual Gala 2022">
+            <div class="gallery-overlay">
+                <div class="gallery-event-badge">🌟 Annual Gala</div>
+                <div class="gallery-overlay-text">Annual Gala &amp; Awards Night</div>
+                <div class="gallery-year-tag">2022</div>
+            </div>
+        </div>
+        <div class="gallery-item fade-up" data-event="community" data-year="2024">
+            <img class="gallery-item-inner" src="images/1A6D25D4-D074-412B-85D8-5F1BADDC84F5.JPG" alt="Community 2024">
+            <div class="gallery-overlay">
+                <div class="gallery-event-badge">🤝 Community</div>
+                <div class="gallery-overlay-text">Community Gathering</div>
+                <div class="gallery-year-tag">2024</div>
+            </div>
+        </div>
+        <div class="gallery-item fade-up" data-event="diwali" data-year="2024">
+            <img class="gallery-item-inner" src="images/5D03F9A1-8657-4EBF-B225-4CF7CA51A23F.JPG" alt="Diwali 2024">
+            <div class="gallery-overlay">
+                <div class="gallery-event-badge">🪔 Diwali</div>
+                <div class="gallery-overlay-text">Diwali Celebration</div>
+                <div class="gallery-year-tag">2024</div>
+            </div>
+        </div>
+        <div class="gallery-item fade-up" data-event="gala" data-year="2024">
+            <img class="gallery-item-inner" src="images/8DDD34DF-795B-4302-91EF-5C96A32BFEC9.JPG" alt="Annual Gala 2024">
+            <div class="gallery-overlay">
+                <div class="gallery-event-badge">🌟 Annual Gala</div>
+                <div class="gallery-overlay-text">Gala Night</div>
+                <div class="gallery-year-tag">2024</div>
+            </div>
+        </div>
+        <div class="gallery-item fade-up" data-event="picnic" data-year="2024">
+            <img class="gallery-item-inner" src="images/978EAACB-A478-4D95-8316-8A7B565F3F56.JPG" alt="Summer Picnic 2024">
+            <div class="gallery-overlay">
+                <div class="gallery-event-badge">🌿 Summer Picnic</div>
+                <div class="gallery-overlay-text">Family Picnic</div>
+                <div class="gallery-year-tag">2024</div>
+            </div>
+        </div>
+        <div class="gallery-item fade-up" data-event="community" data-year="2023">
+            <img class="gallery-item-inner" src="images/B79658B1-D1AA-4E35-B06C-C335E27FA2D6.JPG" alt="Community 2023">
+            <div class="gallery-overlay">
+                <div class="gallery-event-badge">🤝 Community</div>
+                <div class="gallery-overlay-text">Community Program</div>
+                <div class="gallery-year-tag">2023</div>
+            </div>
+        </div>
+        <div class="gallery-item fade-up" data-event="gala" data-year="2023">
+            <img class="gallery-item-inner" src="images/B8E36925-8266-47A9-A282-6F6976AFF6FF.JPG" alt="Annual Gala 2023">
+            <div class="gallery-overlay">
+                <div class="gallery-event-badge">🌟 Annual Gala</div>
+                <div class="gallery-overlay-text">Awards Night</div>
+                <div class="gallery-year-tag">2023</div>
+            </div>
+        </div>
+        <div class="gallery-item fade-up" data-event="diwali" data-year="2023">
+            <img class="gallery-item-inner" src="images/D3385ED0-3A27-460D-A004-EA2B5B663EE6.JPG" alt="Diwali 2023">
+            <div class="gallery-overlay">
+                <div class="gallery-event-badge">🪔 Diwali</div>
+                <div class="gallery-overlay-text">Diwali Celebration</div>
+                <div class="gallery-year-tag">2023</div>
+            </div>
+        </div>
+        <div class="gallery-item fade-up" data-event="picnic" data-year="2023">
+            <img class="gallery-item-inner" src="images/FB862A46-2AB9-45DD-A2EF-80C0228C8BE5.JPG" alt="Summer Picnic 2023">
+            <div class="gallery-overlay">
+                <div class="gallery-event-badge">🌿 Summer Picnic</div>
+                <div class="gallery-overlay-text">Family Picnic</div>
+                <div class="gallery-year-tag">2023</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- BOARD -->
+<section id="board">
+    <div class="section-header">
+        <div class="section-tag">Leadership</div>
+        <h2 class="section-title">Board of Directors</h2>
+        <div class="section-divider"></div>
+        <p class="section-desc">Dedicated community leaders committed to serving and growing the Agarwal Samaj across North America.</p>
+    </div>
+
+    <div class="board-grid">
+        <div class="board-card fade-up">
+            <div class="board-avatar" style="background:linear-gradient(135deg,#4A148C,#880E4F);">MA</div>
+            <h3>Mukesh Agarwal</h3>
+            <div class="board-role">Founder &amp; Chairman</div>
+            <div class="board-location">📍 Cleveland, OH</div>
+        </div>
+        <div class="board-card fade-up">
+            <div class="board-avatar" style="background:linear-gradient(135deg,#8B1A1A,#C0392B);">AB</div>
+            <h3>Anju Agarwal</h3>
+            <div class="board-role">President</div>
+            <div class="board-location">📍 Cleveland, OH</div>
+        </div>
+        <div class="board-card fade-up">
+            <div class="board-avatar" style="background:linear-gradient(135deg,#1565C0,#7B1FA2);">RM</div>
+            <h3>Rakesh Mittal</h3>
+            <div class="board-role">Treasurer</div>
+            <div class="board-location">📍 Cleveland, OH</div>
+        </div>
+        <div class="board-card fade-up">
+            <div class="board-avatar" style="background:linear-gradient(135deg,#555,#777);">—</div>
+            <h3>TBD</h3>
+            <div class="board-role">Vice President</div>
+            <div class="board-location">📍 Cleveland, OH</div>
+        </div>
+        <div class="board-card fade-up">
+            <div class="board-avatar" style="background:linear-gradient(135deg,#1565C0,#7B1FA2);">SA</div>
+            <h3>Shivangi Agarwal</h3>
+            <div class="board-role">Co-Founder &amp; Secretary</div>
+            <div class="board-location">📍 Cleveland, OH</div>
+        </div>
+        <div class="board-card fade-up">
+            <div class="board-avatar" style="background:linear-gradient(135deg,#2E7D32,#43A047);">GA</div>
+            <h3>Gaurav Agarwal</h3>
+            <div class="board-role">Co-Founder &amp; Treasurer</div>
+            <div class="board-location">📍 Cleveland, OH</div>
+        </div>
+        <div class="board-card fade-up">
+            <div class="board-avatar" style="background:linear-gradient(135deg,#555,#777);">—</div>
+            <h3>TBD</h3>
+            <div class="board-role">Cultural Chair</div>
+            <div class="board-location">📍 Cleveland, OH</div>
+        </div>
+        <div class="board-card fade-up">
+            <div class="board-avatar" style="background:linear-gradient(135deg,#555,#777);">—</div>
+            <h3>TBD</h3>
+            <div class="board-role">Community Outreach</div>
+            <div class="board-location">📍 Cleveland, OH</div>
+        </div>
+    </div>
+</section>
+
+
+<!-- CHAPTERS -->
+<section id="chapters">
+    <div class="section-header">
+        <div class="section-tag">Our Reach</div>
+        <h2 class="section-title">Local Chapters</h2>
+        <div class="section-divider"></div>
+        <p class="section-desc">Serving the Agarwal community across North America.</p>
+    </div>
+
+    <div class="chapters-grid">
+        <div class="chapter-card fade-up chapter-featured">
+            <div class="chapter-icon">🏙️</div>
+            <h3>Cleveland</h3>
+            <div class="chapter-label">Headquarters Chapter</div>
+            <p class="chapter-desc">Our founding and primary chapter, serving the greater Cleveland metropolitan area with events, cultural programs, and community support.</p>
+            <div class="chapter-meta">📍 Greater Cleveland, OH</div>
+        </div>
+        <div class="chapter-card fade-up">
+            <div class="chapter-icon">🌆</div>
+            <h3>Columbus</h3>
+            <div class="chapter-label">North America Chapter</div>
+            <p class="chapter-desc">Connecting Agarwal families across the Columbus metro area with regular gatherings and festive celebrations.</p>
+            <div class="chapter-meta">📍 Columbus, OH</div>
+        </div>
+        <div class="chapter-card fade-up">
+            <div class="chapter-icon">🏘️</div>
+            <h3>Cincinnati</h3>
+            <div class="chapter-label">North America Chapter</div>
+            <p class="chapter-desc">Connecting Agarwal families in Cincinnati and surrounding regions through cultural events and community programs.</p>
+            <div class="chapter-meta">📍 Cincinnati, OH</div>
+        </div>
+        <div class="chapter-card fade-up">
+            <div class="chapter-icon">🌇</div>
+            <h3>Dayton</h3>
+            <div class="chapter-label">North America Chapter</div>
+            <p class="chapter-desc">Serving Agarwal families in Dayton and surrounding communities with heritage celebrations and social gatherings.</p>
+            <div class="chapter-meta">📍 Dayton, OH</div>
+        </div>
+        <div class="chapter-card fade-up">
+            <div class="chapter-icon">🌴</div>
+            <h3>Alabama</h3>
+            <div class="chapter-label">North America Chapter</div>
+            <p class="chapter-desc">Uniting Agarwal families across Alabama through cultural programs, festive celebrations, and community service.</p>
+            <div class="chapter-meta">📍 Alabama</div>
+        </div>
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+    <div class="section-header">
+        <div class="section-tag">Get In Touch</div>
+        <h2 class="section-title">Contact Us</h2>
+        <div class="section-divider"></div>
+        <p class="section-desc">Have questions about membership, events, or volunteering? We'd love to hear from you.</p>
+    </div>
+
+    <div class="contact-grid">
+        <div class="contact-info fade-up">
+            <h2>We're Here to Help</h2>
+            <p>Whether you're looking to join, sponsor an event, or simply learn more about our community — reach out anytime and we'll get back to you within 48 hours.</p>
+            <div class="contact-items">
+                <div class="contact-item">
+                    <div class="contact-item-icon"><i class="fas fa-envelope"></i></div>
+                    <div class="contact-item-text">
+                        <strong>Email Us</strong>
+                        <span><a href="mailto:agarwalsamajofnorthamerica@gmail.com">agarwalsamajofnorthamerica@gmail.com</a></span>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-item-icon"><i class="fas fa-phone"></i></div>
+                    <div class="contact-item-text">
+                        <strong>Call Us</strong>
+                        <span><a href="tel:+12169059266">+1 (216) 905-9266</a></span>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-item-icon"><i class="fas fa-map-marker-alt"></i></div>
+                    <div class="contact-item-text">
+                        <strong>Mailing Address</strong>
+                        <span>38745 Flanders Drive, Solon, OH 44139</span>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-item-icon"><i class="fas fa-clock"></i></div>
+                    <div class="contact-item-text">
+                        <strong>Response Time</strong>
+                        <span>Within 48 hours on business days</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="contact-form fade-up">
+            <h3>Send Us a Message</h3>
+            <form id="contactForm" novalidate>
+                <!-- Honeypot — hidden from real users, catches bots -->
+                <input type="text" name="website" style="display:none" tabindex="-1" autocomplete="off">
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="firstName">First Name</label>
+                        <input type="text" id="firstName" name="firstName" placeholder="Agrasen">
+                    </div>
+                    <div class="form-group">
+                        <label for="lastName">Last Name</label>
+                        <input type="text" id="lastName" name="lastName" placeholder="Vanshaj">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" placeholder="agrasenvanshaj@example.com">
+                    <span id="emailError" style="color:#c0392b;font-size:12px;display:block;margin-top:4px;"></span>
+                </div>
+                <div class="form-group">
+                    <label for="phone">Phone (optional)</label>
+                    <input type="tel" id="phone" name="phone" placeholder="+1 (216) 000-0000">
+                </div>
+                <div class="form-group">
+                    <label for="subject">Subject</label>
+                    <select id="subject" name="subject">
+                        <option value="">Select a topic…</option>
+                        <option>Membership Inquiry</option>
+                        <option>Event Information</option>
+                        <option>Donation / Sponsorship</option>
+                        <option>Parichay Sammelan</option>
+                        <option>Volunteer Opportunities</option>
+                        <option>General Inquiry</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="message">Message</label>
+                    <textarea id="message" name="message" placeholder="Tell us how we can help you…"></textarea>
+                    <span id="messageError" style="color:#c0392b;font-size:12px;display:block;margin-top:4px;"></span>
+                </div>
+                <button type="submit" class="btn-submit" id="contactSubmitBtn">Send Message</button>
+            </form>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <div class="footer-grid">
+        <div class="footer-brand">
+            <div class="footer-om">
+                <img src="Logo.png" alt="ASONA Logo">
+            </div>
+            <div class="footer-logo">Agarwal Samaj of North America</div>
+            <p>A 501(c)(3) non-profit organization uniting the Agarwal community across North America through heritage, service, and brotherhood.</p>
+            <div class="footer-social">
+                <a href="#" class="footer-social-link" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+            </div>
+        </div>
+
+        <div class="footer-col">
+            <h4>Quick Links</h4>
+            <ul class="footer-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About Us</a></li>
+                <li><a href="#events">Events</a></li>
+                <li><a href="#membership">Membership</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+                <li><a href="#board">Board of Directors</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-col">
+            <h4>Community</h4>
+            <ul class="footer-links">
+                <li><a href="#membership">Join Us</a></li>
+                <li><a href="#events">Parichay Sammelan</a></li>
+                <li><a href="#contact">Volunteer</a></li>
+                <li><a href="#contact">Donate</a></li>
+                <li><a href="#contact">Advertise With Us</a></li>
+                <li><a href="#contact">Newsletter</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-col">
+            <h4>Contact</h4>
+            <div class="footer-contact-item">
+                <span><i class="fas fa-envelope"></i></span>
+                <span class="footer-contact-text"><a href="mailto:info@agarwalsamajna.org" style="color:inherit;">info@agarwalsamajna.org</a></span>
+            </div>
+            <div class="footer-contact-item">
+                <span><i class="fas fa-phone"></i></span>
+                <span class="footer-contact-text"><a href="tel:+12169059266" style="color:inherit;">+1 (216) 905-9266</a></span>
+            </div>
+            <div class="footer-contact-item">
+                <span><i class="fas fa-map-marker-alt"></i></span>
+                <span class="footer-contact-text">38745 Flanders Drive<br>Solon, OH 44139</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        <p>© 2026 Agarwal Samaj of North America. All rights reserved. · 501(c)(3) Non-Profit Organization</p>
+        <div class="footer-bottom-links">
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms of Use</a>
+            <a href="#">Sitemap</a>
+        </div>
+    </div>
+</footer>
+
+<!-- Firebase compat SDK (read-only public access) -->
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+<script src="config.js"></script>
+<script>
+(function () {
+    const fbCfg = window.ASONA_CONFIG?.firebase;
+    if (!fbCfg || fbCfg.apiKey === 'YOUR_API_KEY') return; // not yet configured
+
+    firebase.initializeApp(fbCfg);
+    const db = firebase.firestore();
+
+    // Own observer for dynamically injected elements (can't reference the const in the other script block)
+    const fbObserver = new IntersectionObserver(entries => {
+        entries.forEach(e => {
+            if (e.isIntersecting) { e.target.classList.add('visible'); fbObserver.unobserve(e.target); }
+        });
+    }, { threshold: 0.1 });
+
+    /* ── EVENTS ────────────────────────────────────────── */
+    const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+
+    db.collection('events').orderBy('date').get().then(snap => {
+        if (snap.empty) return; // keep static fallback
+        const grid = document.getElementById('eventsGrid');
+        const count = snap.size;
+
+        // Switch to multi-column for 2+ events
+        if (count >= 2) {
+            grid.style.gridTemplateColumns = '';
+            grid.style.maxWidth = '';
+            grid.style.margin   = '';
+        }
+
+        grid.innerHTML = '';
+        snap.forEach(doc => {
+            const d = doc.data();
+            grid.insertAdjacentHTML('beforeend', `
+                <div class="event-card fade-up">
+                    <div class="event-image ${d.colorClass || 'community'}">
+                        <div class="event-image-icon">${d.icon || '📅'}</div>
+                        <div class="event-date-badge">
+                            <div class="month">${d.month}</div>
+                            <div class="day">${d.day}</div>
+                        </div>
+                        <div class="event-category">${d.category || 'Event'}</div>
+                    </div>
+                    <div class="event-body">
+                        <h3>${d.title}</h3>
+                        <div class="event-meta">
+                            ${d.location ? `<div class="event-meta-item"><span>📍</span><span>${d.location}</span></div>` : ''}
+                            ${d.time     ? `<div class="event-meta-item"><span>🕕</span><span>${d.time}</span></div>` : ''}
+                        </div>
+                        ${d.description ? `<p class="event-desc">${d.description}</p>` : ''}
+                        <a href="#contact" class="event-link">Register Now →</a>
+                    </div>
+                </div>
+            `);
+        });
+
+        document.querySelectorAll('#eventsGrid .event-card').forEach(el => fbObserver.observe(el));
+    }).catch(() => {}); // keep static fallback on error
+
+    /* ── GALLERY ───────────────────────────────────────── */
+    db.collection('photos').orderBy('createdAt', 'desc').get().then(snap => {
+        if (snap.empty) return;
+        const firebaseGrid = document.getElementById('firebaseGalleryGrid');
+        firebaseGrid.style.display = 'grid';
+        snap.forEach(doc => {
+            const d = doc.data();
+            const item = document.createElement('div');
+            item.className = 'gallery-item fade-up';
+            item.dataset.event = d.eventType || 'other';
+            item.dataset.year  = d.year || '';
+            item.innerHTML = `
+                <img class="gallery-item-inner" src="${d.url}" alt="${d.caption || d.badge || ''}">
+                <div class="gallery-overlay">
+                    <div class="gallery-event-badge">${d.badge || ''}</div>
+                    <div class="gallery-overlay-text">${d.caption || ''}</div>
+                    <div class="gallery-year-tag">${d.year || ''}</div>
+                </div>
+            `;
+            firebaseGrid.appendChild(item);
+            fbObserver.observe(item);
+        });
+
+        // Refresh filter so Firebase photos respect active tab
+        const activeFilter = document.querySelector('.gallery-tab.active')?.dataset.filter || 'all';
+        document.querySelectorAll('#firebaseGalleryGrid .gallery-item').forEach(item => {
+            item.classList.toggle('hidden',
+                activeFilter !== 'all' && item.dataset.event !== activeFilter);
+        });
+    }).catch(() => {});
+})();
+</script>
+<script>
+    /* Gallery filter */
+    document.querySelectorAll('.gallery-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+            document.querySelectorAll('.gallery-tab').forEach(t => t.classList.remove('active'));
+            tab.classList.add('active');
+            const filter = tab.dataset.filter;
+            document.querySelectorAll('.gallery-item').forEach(item => {
+                if (filter === 'all' || item.dataset.event === filter) {
+                    item.classList.remove('hidden');
+                } else {
+                    item.classList.add('hidden');
+                }
+            });
+        });
+    });
+
+    /* Mobile menu */
+    function toggleMenu() {
+        document.getElementById('mobileMenu').classList.toggle('open');
+    }
+    function closeMenu() {
+        document.getElementById('mobileMenu').classList.remove('open');
+    }
+
+    /* Scroll-in animations */
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry, i) => {
+            if (entry.isIntersecting) {
+                setTimeout(() => entry.target.classList.add('visible'), i * 90);
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+    /* Active nav highlight */
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks  = document.querySelectorAll('.nav-links a');
+
+    window.addEventListener('scroll', () => {
+        let current = '';
+        sections.forEach(s => {
+            if (window.scrollY >= s.offsetTop - 90) current = s.id;
+        });
+        navLinks.forEach(a => {
+            a.classList.remove('active');
+            if (a.getAttribute('href') === '#' + current) a.classList.add('active');
+        });
+    });
+
+    /* Animated counters */
+    const counters = document.querySelectorAll('.stat-number');
+    const statsObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            const target = +entry.target.dataset.target;
+            let count = 0;
+            const step = target / 55;
+            const timer = setInterval(() => {
+                count += step;
+                if (count >= target) {
+                    entry.target.textContent = target + '+';
+                    clearInterval(timer);
+                } else {
+                    entry.target.textContent = Math.floor(count);
+                }
+            }, 28);
+            statsObserver.unobserve(entry.target);
+        });
+    }, { threshold: 0.5 });
+
+    counters.forEach(c => statsObserver.observe(c));
+
+    /* Navbar shadow on scroll */
+    window.addEventListener('scroll', () => {
+        document.getElementById('navbar').style.boxShadow =
+            window.scrollY > 20
+                ? '0 4px 30px rgba(0,0,0,0.12)'
+                : '0 2px 20px rgba(0,0,0,0.07)';
+    });
+
+    /* Contact form submission */
+    const SEND_MESSAGE_URL = window.ASONA_CONFIG?.sendMessageUrl || '';
+
+    (function () {
+        const form        = document.getElementById('contactForm');
+        const emailInput  = document.getElementById('email');
+        const emailError  = document.getElementById('emailError');
+        const msgInput    = document.getElementById('message');
+        const msgError    = document.getElementById('messageError');
+        const submitBtn   = document.getElementById('contactSubmitBtn');
+
+        function isValidEmail(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); }
+
+        emailInput.addEventListener('blur', () => {
+            if (emailInput.value && !isValidEmail(emailInput.value)) {
+                emailInput.style.borderColor = '#c0392b';
+                emailError.textContent = 'Please enter a valid email address.';
+            } else {
+                emailInput.style.borderColor = '';
+                emailError.textContent = '';
+            }
+        });
+
+        form.addEventListener('submit', async function (e) {
+            e.preventDefault();
+            let valid = true;
+
+            if (!emailInput.value || !isValidEmail(emailInput.value)) {
+                emailInput.style.borderColor = '#c0392b';
+                emailError.textContent = 'Please enter a valid email address.';
+                valid = false;
+            } else {
+                emailInput.style.borderColor = '';
+                emailError.textContent = '';
+            }
+
+            if (!msgInput.value.trim()) {
+                msgInput.style.borderColor = '#c0392b';
+                msgError.textContent = 'Please enter a message.';
+                valid = false;
+            } else {
+                msgInput.style.borderColor = '';
+                msgError.textContent = '';
+            }
+
+            if (!valid) return;
+
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Sending…';
+
+            try {
+                const res  = await fetch(SEND_MESSAGE_URL, { method: 'POST', body: new FormData(form) });
+                const json = await res.json();
+                if (res.ok && json.success) {
+                    alert('Thank you! Your message has been sent. We\'ll get back to you within 48 hours.');
+                    form.reset();
+                } else {
+                    alert(json?.error || 'Unable to send your message. Please try again.');
+                }
+            } catch {
+                alert('Unable to send your message. Please check your connection and try again.');
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Send Message';
+            }
+        });
+    })();
+</script>
+</body>
+</html>
